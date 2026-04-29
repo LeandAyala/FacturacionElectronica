@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+    {{ parent() }}
+    <style>
+        * {
+            font-size: 13px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .montserrat {
+            font-family: "Montserrat", serif;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        .montserrat-text {
+            font-family: "Montserrat", serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+    </style>
+    <div data-turbo="true" class="animate__animated animate__fadeIn" style="height:100vh; width:100%; background: #E5E5E5; display:flex; align-items:center; justify-content:center;" 
+    {{ 
+        stimulus_controller('login--login',
+        {
+
+        }
+    )}}>
+        <a href="{{ path('logout') }}" class="btn btn-danger" style="display:flex; align-items:center; justify-content:center; border-radius:18px; height:40px; width:200px; gap:10px">
+            <i class="fa-solid fa-right-from-bracket" style="margin-top:4px;"></i>
+            Cerrar sesión
+        </a>
+    </div>
+{% endblock %}

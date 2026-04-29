@@ -1,12 +1,15 @@
 
 ###> symfony/framework-bundle ###
-/.env.local
-/.env.local.php
-/.env.*.local
-/config/secrets/prod/prod.decrypt.private.php
-/public/bundles/
+.env
 /var/
 /vendor/
+.gitignore
+/.env.local
+/.env.*.local
+public/build/
+/.env.local.php
+/public/bundles/
+/config/secrets/prod/prod.decrypt.private.php
 ###< symfony/framework-bundle ###
 
 ###> phpunit/phpunit ###
@@ -15,6 +18,15 @@
 ###< phpunit/phpunit ###
 
 ###> symfony/asset-mapper ###
-/public/assets/
 /assets/vendor/
+/public/assets/
 ###< symfony/asset-mapper ###
+
+###> symfony/webpack-encore-bundle ###
+node_modules/
+npm-debug.log
+/node_modules/
+/public/build/
+yarn-error.log
+node_modules/.cache/
+###< symfony/webpack-encore-bundle ###
