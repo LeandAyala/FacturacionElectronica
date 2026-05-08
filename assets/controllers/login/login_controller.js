@@ -19,6 +19,160 @@ export default class extends Controller
     {
         var self = this;
         console.log('connect');
+
+        /** Animaciones de la sección de documentos electrónicos */
+        /** ---------------------------------------------------- */
+
+        setTimeout(() => {$('#divConector1').css('height', '23px')}, 16000);
+        setTimeout(() => {$('#divConector2').css('height', '23px')}, 18000);
+        setTimeout(() => {$('#divConector3').css('height', '23px')}, 20000);
+        setTimeout(() => {$('#imgDivPresentacionEmpresa').css('filter', '')}, 3000);
+        setTimeout(() => {$('#divInformacionDocumentos').css('display', 'flex')}, 9000);
+        setTimeout(() => {$('#divPresentacionEmpresa').addClass('animate__animated animate__fadeOut')}, 7000);
+        setTimeout(() => {$('#divPresentacionEmpresa').hide().removeClass('animate__animated animate__fadeOut')}, 8000);
+        setTimeout(() => 
+        {
+            $('#divTextoConsultaDocumentos').addClass('animate__animated animate__fadeOutLeft');
+            $('#divListInformacionDocumentos').prop('class', 'animate__animated animate__fadeOutRight');
+        }, 30000);
+
+        /** Se reestablecen los estilos de la sección de documentos electrónicos */
+        /** -------------------------------------------------------------------- */
+
+        setTimeout(() => 
+        {
+            $('#divInformacionDocumentos').hide();
+            $('#divConector1').css('height', '0px');
+            $('#divConector2').css('height', '0px');
+            $('#divConector3').css('height', '0px');
+            $('#divTextoConsultaDocumentos').removeClass('animate__animated animate__fadeOutLeft');
+            $('#divListInformacionDocumentos').prop('class', 'animate__animated animate__fadeInLeft animate__delay-4s');
+        }, 31000);
+
+        /** Animaciones de la sección de información de la empresa */
+        /** ------------------------------------------------------ */
+
+        setTimeout(() => {$('#divCorreo').css('display', 'flex')}, 37000);
+        setTimeout(() => {$('#divTelefono').css('display', 'flex')}, 36000);
+        setTimeout(() => {$('#divDireccion').css('display', 'flex')}, 38000);
+        setTimeout(() => {$('#divInformacionEmpresa').css('opacity', '1')}, 35500);
+        setTimeout(() => {$('#divContactoEmpresa').css('display', 'flex')}, 31500);
+        setTimeout(() => {$('#divSolicitarAsistencia').css('height', '130px')}, 39000);
+        setTimeout(() => {$('#divContenedorTextoSolicitarAsistencia').css('width', '270px')}, 40500);
+        setTimeout(() => {$('#divContactoEmpresa').addClass('animate__animated animate__fadeOut')}, 55000);
+        setTimeout(() => {$('#enlaceSolicitarAsistencia').css({'background' : '#17A2B8', 'filter' : 'drop-shadow(0px 0px 6px)', 'border-radius' : '50%'})}, 40000);
+        setTimeout(() => 
+        {
+            $('#divInformacionEmpresa').css('width', '58%');
+            $('#divNuestraEmpresa').css('margin-right', '-40px');
+            $('#divInformacionEmpresa').css('padding-left', '20px');
+        }, 35000);
+        setTimeout(() => 
+        {
+            $('#divTextoSolicitarAsistencia').css('opacity', '1');
+            $('#iconoSolicitarAsistencia').addClass('fa-shake').css('--fa-animation-duration', '6s');
+        }, 41000);
+
+        /** Se reestablecen los estilos de la sección de información empresa */
+        /** ---------------------------------------------------------------- */
+
+        setTimeout(() => 
+        {
+            $('#divCorreo').css('display', 'none');
+            $('#divTelefono').css('display', 'none');
+            $('#divDireccion').css('display', 'none');
+            $('#divInformacionEmpresa').css('width', '0%');
+            $('#divInformacionEmpresa').css('opacity', '1');
+            $('#divContactoEmpresa').css('display', 'none');
+            $('#divNuestraEmpresa').css('margin-right', '0px');
+            $('#divSolicitarAsistencia').css('height', '79px');
+            $('#divTextoSolicitarAsistencia').css('opacity', '0');
+            $('#divInformacionEmpresa').css('padding-left', '0px');
+            $('#divContenedorTextoSolicitarAsistencia').css('width', '0px');
+            $('#iconoSolicitarAsistencia').removeClass('fa-shake').css('--fa-animation-duration', '0s');
+            $('#enlaceSolicitarAsistencia').css({'background' : 'transparent', 'filter' : '', 'border-radius' : '5px'});
+        }, 56000);
+
+        /** Intervalo para animar las secciones informativas del login */
+        /** ---------------------------------------------------------- */
+
+        setInterval(() => 
+        {
+            /** Animaciones de la sección de documentos electrónicos */
+            /** ---------------------------------------------------- */
+
+            $('#divPresentacionEmpresa').css('display', 'flex');
+            setTimeout(() => {$('#divConector1').css('height', '23px')}, 16000);
+            setTimeout(() => {$('#divConector2').css('height', '23px')}, 18000);
+            setTimeout(() => {$('#divConector3').css('height', '23px')}, 20000);
+            $('#divContactoEmpresa').removeClass('animate__animated animate__fadeOut');
+            setTimeout(() => {$('#imgDivPresentacionEmpresa').css('filter', '')}, 3000);
+            setTimeout(() => {$('#divInformacionDocumentos').css('display', 'flex')}, 9000);
+            setTimeout(() => {$('#divPresentacionEmpresa').addClass('animate__animated animate__fadeOut')}, 7000);
+            setTimeout(() => {$('#divPresentacionEmpresa').hide().removeClass('animate__animated animate__fadeOut')}, 8000);
+            setTimeout(() => 
+            {
+                $('#divTextoConsultaDocumentos').addClass('animate__animated animate__fadeOutLeft');
+                $('#divListInformacionDocumentos').prop('class', 'animate__animated animate__fadeOutRight');
+            }, 30000);
+
+            /** Se reestablecen los estilos de la sección de documentos electrónicos */
+            /** -------------------------------------------------------------------- */
+
+            setTimeout(() => 
+            {
+                $('#divInformacionDocumentos').hide();
+                $('#divConector1').css('height', '0px');
+                $('#divConector2').css('height', '0px');
+                $('#divConector3').css('height', '0px');
+                $('#divTextoConsultaDocumentos').removeClass('animate__animated animate__fadeOutLeft');
+                $('#divListInformacionDocumentos').prop('class', 'animate__animated animate__fadeInLeft animate__delay-4s');
+            }, 31000);
+
+            /** Animaciones de la sección de información de la empresa */
+            /** ------------------------------------------------------ */
+
+            setTimeout(() => {$('#divCorreo').css('display', 'flex')}, 37000);
+            setTimeout(() => {$('#divTelefono').css('display', 'flex')}, 36000);
+            setTimeout(() => {$('#divDireccion').css('display', 'flex')}, 38000);
+            setTimeout(() => {$('#divInformacionEmpresa').css('opacity', '1')}, 35500);
+            setTimeout(() => {$('#divContactoEmpresa').css('display', 'flex')}, 31500);
+            setTimeout(() => {$('#divSolicitarAsistencia').css('height', '130px')}, 39000);
+            setTimeout(() => {$('#divContenedorTextoSolicitarAsistencia').css('width', '270px')}, 40500);
+            setTimeout(() => {$('#divContactoEmpresa').addClass('animate__animated animate__fadeOut')}, 55000);
+            setTimeout(() => {$('#enlaceSolicitarAsistencia').css({'background' : '#17A2B8', 'filter' : 'drop-shadow(0px 0px 6px)', 'border-radius' : '50%'})}, 40000);
+            setTimeout(() => 
+            {
+                $('#divInformacionEmpresa').css('width', '58%');
+                $('#divNuestraEmpresa').css('margin-right', '-40px');
+                $('#divInformacionEmpresa').css('padding-left', '20px');
+            }, 35000);
+            setTimeout(() => 
+            {
+                $('#divTextoSolicitarAsistencia').css('opacity', '1');
+                $('#iconoSolicitarAsistencia').addClass('fa-shake').css('--fa-animation-duration', '6s');
+            }, 41000);
+
+            /** Se reestablecen los estilos de la sección de información empresa */
+            /** ---------------------------------------------------------------- */
+
+            setTimeout(() => 
+            {
+                $('#divCorreo').css('display', 'none');
+                $('#divTelefono').css('display', 'none');
+                $('#divDireccion').css('display', 'none');
+                $('#divInformacionEmpresa').css('width', '0%');
+                $('#divInformacionEmpresa').css('opacity', '1');
+                $('#divContactoEmpresa').css('display', 'none');
+                $('#divNuestraEmpresa').css('margin-right', '0px');
+                $('#divSolicitarAsistencia').css('height', '79px');
+                $('#divTextoSolicitarAsistencia').css('opacity', '0');
+                $('#divInformacionEmpresa').css('padding-left', '0px');
+                $('#divContenedorTextoSolicitarAsistencia').css('width', '0px');
+                $('#iconoSolicitarAsistencia').removeClass('fa-shake').css('--fa-animation-duration', '0s');
+                $('#enlaceSolicitarAsistencia').css({'background' : 'transparent', 'filter' : '', 'border-radius' : '5px'});
+            }, 56000);
+        }, 56500);
     }
 
     enfocarCampo(event)

@@ -52,6 +52,46 @@
             animation-delay: 1s !important;
         }
 
+        .animate__delay-6s {
+            animation-delay: 6s !important;
+        }
+
+        .animate__delay-7s {
+            animation-delay: 7s !important;
+        }
+
+        .animate__delay-8s {
+            animation-delay: 8s !important;
+        }
+
+        .animate__delay-9s {
+            animation-delay: 9s !important;
+        }
+
+        .animate__delay-10s {
+            animation-delay: 10s !important;
+        }
+
+        .animate__delay-11s {
+            animation-delay: 11s !important;
+        }
+
+        .animate__delay-12s {
+            animation-delay: 12s !important;
+        }
+
+        .animate__delay-13s {
+            animation-delay: 13s !important;
+        }
+
+        .animate__delay-14s {
+            animation-delay: 14s !important;
+        }
+
+        .animate__delay-16s {
+            animation-delay: 16s !important;
+        }
+
         .textoAnimado {
             width: 0ch;
             border: none;
@@ -74,8 +114,27 @@
         .btnIngresar:hover i {
             margin-left: 5px;
         }
+
+        .btnMasInformacion:hover {
+            background: #BA8B00  !important;
+        }
+
+        .textoAnimadoNuestraEmpresa {
+            width: 0ch;
+            border: none;
+            display: block;
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typingNuestraEmpresa 2s linear forwards;
+            animation-delay: 1s ;
+        }
+    
+        @keyframes typingNuestraEmpresa {
+            from {width: 0}
+            to {width: 14ch}
+        }
     </style>
-    <div data-turbo="true" class="animate__animated animate__fadeIn" style="height:100vh; width:100%; background: #E5E5E5; display:flex; align-items:center; justify-content:center;" 
+    <div data-turbo="true" class="animate__animated animate__fadeIn" style="height:100vh; width:100%; display:flex; align-items:center; justify-content:center; background: url({{ asset('Imgs/fondoSistema.png') }});" 
     {{ 
         stimulus_controller('login--login',
         {
@@ -83,7 +142,7 @@
             'urlLogin' : path('api_login')
         }
     )}}>
-        <div style="width:1000px; height:600px; background:white; display:flex; border-radius:15px; position:relative;">
+        <div style="width:1000px; height:600px; background:white; display:flex; border-radius:15px; position:relative; filter: drop-shadow(0px 0px 10px gray);">
             <div class="alert-danger" id="messageError" style=" transition:all 0.5s ease; position:absolute; opacity:0; top:-150px; left:0px; display:flex; align-items:center; border-radius:5px; padding: 10px; width:100%; gap:10px; border: 1px solid #dc354514; border-left:4px solid #DC3545;">
                 <div style="display:flex; align-items:center; justify-content:center; background:#DC354526; width:0px; height:0px; padding:15px; border-radius:5px;">
                     <i class="fa-solid fa-circle-exclamation fa-shake" style="--fa-animation-duration:6s; --fa-animation-iteration-count:5"></i>
@@ -102,14 +161,14 @@
                                 width:0px;
                                 height:0px;
                                 display:flex; 
-                                padding:24px;
+                                padding:22px;
                                 border-radius:50%; 
                                 align-items:center; 
                                 background:white; 
                                 justify-content:center; 
                                 filter: drop-shadow(0px 0px 6px #CFCFCF);
                             ">
-                                <img src="{{ asset('Imgs/logo.png') }}" style="transform: scale(0.5);">
+                                <img src="{{ asset('Imgs/logo.png') }}" style="transform: scale(0.4);">
                             </div>
                             <div style="display:flex; flex-direction:column;">
                                 <span class="montserrat" style="font-size: 12px;">COMPUCONTA SOFTWARE</span>
@@ -130,7 +189,7 @@
                                                     <div style="height:5px; width:1px; border-left:1px solid #ced4da; margin-left:12px; height:20px;"></div>
                                                     <div style="position:relative; display:flex; width: 100%;">
                                                         <label class="montserrat-text" for="user" style="position:absolute; color:gray; left:15px; top:7px; transition: all 0.3s ease; margin-bottom: 0px;" id="placeHolderUsuario">Usuario</label>
-                                                        <input class="montserrat" id="user" name="user" data-placeholder="placeHolderUsuario" type="text" style="display:flex; margin-left:12px; width:100%; border:none; outline:none; font-size:12px; padding-top: 13px;" data-action="focus->login--login#enfocarCampo blur->login--login#desenfocarCampo" required>
+                                                        <input class="montserrat" id="user" name="user" data-placeholder="placeHolderUsuario" type="text" style="display:flex; margin-left:12px; width:100%; border:none; outline:none; font-size:12px; padding-top: 13px;" data-action="focus->login--login#enfocarCampo blur->login--login#desenfocarCampo" autocomplete="off" required>
                                                     </div>
                                                 </div>
                                             </div>
@@ -184,8 +243,8 @@
                     <video autoplay muted loop style="width:100%; height:100%; object-fit:cover; border-radius:15px; opacity:0.1; position:absolute; filter:blur(2px);">
                         <source src="{{ asset('Imgs/videoFondo.mp4') }}" type="video/mp4">
                     </video>
-                    <div style="padding:80px 40px; display:flex; flex-direction:column; position:relative; width:100%;">
-                        <div style="display:flex; align-items:center; padding:10px; border-radius:5px; gap:15px;">
+                    <div id="divInformacionDocumentos" style="display:none; flex-direction:column; position:relative; width:100%; overflow:hidden;">
+                        <div id="divTextoConsultaDocumentos" style="display:flex; align-items:center; padding:70px 50px 50px 50px; border-radius:5px; gap:15px;">
                             <div class="animate__animated animate__fadeInLeft" style="display:flex; align-items:center; justify-content:center; border-radius:5px; width:0px; height:0px; padding:15px; background:#ffffff4f;">
                                 <i class="fa-solid fa-file" style="color:white;"></i>
                             </div>
@@ -194,8 +253,113 @@
                                 <span class="montserrat-text textoAnimado" style="color:white; animation-delay: 3s;">electrónicos</span>
                             </div>
                         </div>
-                        <span class="montserrat textoAnimado" style="display:none; color:white; font-size:20px">Consulta tus documentos</span>
-                        <span class="montserrat textoAnimado" style="display:none; color:white; font-size:20px; animation-delay:3s;">electrónicos:</span>
+                        <div id="divListInformacionDocumentos" class="animate__animated animate__fadeInLeft animate__delay-4s" style="transition:all 0.5s ease; opacity:0; width:100%; height:100%; position:relative; overflow:hidden; background:#007BFF26; border-radius:35px 35px 0px 0px; display:flex; flex-direction:column; gap:25px; padding:50px 40px;">
+                            <div class="animate__animated animate__fadeInUp animate__delay-6s" style="display:flex; align-items:center; gap:15px; position:relative;">
+                                <div style="display:flex; align-items:center; justify-content:center; border-radius:5px; width:0px; height:0px; padding:25px; border-radius:50%; background:#FFFFFF26; outline:1px solid white;">
+                                    <i class="fa-solid fa-file-alt" style="color:#68b1ff; font-size:25px;"></i>
+                                </div>
+                                <div style="display:flex; justify-content:center; flex-direction:column;">
+                                    <span class="montserrat" style="color:white;">Factura electrónica</span>
+                                    <span class="montserrat-text" style="color:white; animation-delay: 3s;">Ventas y facturación digital</span>
+                                </div>
+                                <div id="divConector1" style="transition:all 1s ease-in-out; position:absolute; width:1px; height:0px; border-left:1px solid white; top:51px; left:24px;"></div>
+                            </div>
+                            <div class="animate__animated animate__fadeInUp animate__delay-8s" style="display:flex; align-items:center; gap:15px; position:relative;">
+                                <div style="display:flex; align-items:center; justify-content:center; border-radius:5px; width:0px; height:0px; padding:25px; border-radius:50%; background:#FFFFFF26; outline:1px solid white;">
+                                    <i class="fa-solid fa-file-invoice-dollar" style="color:#4bd36a; font-size:25px;"></i>
+                                </div>
+                                <div style="display:flex; justify-content:center; flex-direction:column;">
+                                    <span class="montserrat" style="color:white;">Notas débito y notas crédito</span>
+                                    <span class="montserrat-text" style="color:white; animation-delay: 3s;">Ajustes y correcciones contables</span>
+                                </div>
+                                <div id="divConector2" style="transition:all 1s ease-in-out; position:absolute; width:1px; height:0px; border-left:1px solid white; top:51px; left:24px;"></div>
+                            </div>
+                            <div class="animate__animated animate__fadeInUp animate__delay-10s" style="display:flex; align-items:center; gap:15px; position:relative;">
+                                <div style="display:flex; align-items:center; justify-content:center; border-radius:5px; width:0px; height:0px; padding:25px; border-radius:50%; background:#FFFFFF26; outline:1px solid white;">
+                                    <i class="fa-solid fa-file-contract" style="color:#ffd760; font-size:25px;"></i>
+                                </div>
+                                <div style="display:flex; justify-content:center; flex-direction:column;">
+                                    <span class="montserrat" style="color:white;">Nómina electrónica</span>
+                                    <span class="montserrat-text" style="color:white; animation-delay: 3s;">Soportes de pago a empleados</span>
+                                </div>
+                                <div id="divConector3" style="transition:all 1s ease-in-out; position:absolute; width:1px; height:0px; border-left:1px solid white; top:51px; left:24px;"></div>
+                            </div>
+                            <div class="animate__animated animate__fadeInUp animate__delay-12s" style="display:flex; align-items:center; gap:15px; position:relative;">
+                                <div style="display:flex; align-items:center; justify-content:center; border-radius:5px; width:0px; height:0px; padding:25px; border-radius:50%; background:#FFFFFF26; outline:1px solid white;">
+                                    <i class="fa-solid fa-file-medical" style="color:#ff6a78; font-size:25px;"></i>
+                                </div>
+                                <div style="display:flex; justify-content:center; flex-direction:column;">
+                                    <span class="montserrat" style="color:white;">Facturación en salud</span>
+                                    <span class="montserrat-text" style="color:white; animation-delay: 3s;">Documentos y procesos del sector salud</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="divPresentacionEmpresa" style="padding:80px 40px; display:flex; align-items:center; justify-content:center; flex-direction:column; position:relative; width:100%; color:white; gap:15px;">
+                        <div hidden class="animate__animated animate__fadeIn animation-delay-textoLogin3" style="display:flex; align-items:center; justify-content:center; width:0px; height:0px; padding:50px; background:#ffffff0f; border-radius:50%;">
+                            <img id="imgDivPresentacionEmpresa" src="{{ asset('Imgs/logoActualizadoBlanco.png') }}" style="transition:all 3s ease; width:70px; filter:drop-shadow(0px 0px 33px white);">
+                        </div>
+                        <div class="animate__animated animate__fadeIn animation-delay-textoLogin3" style="position:relative; display:flex; align-items:center; justify-content:center;">
+                            <i class="fa-brands fa-signal-messenger" style="color:white; font-size:50px; position:absolute;"></i>
+                            <img src="{{ asset('Imgs/logo.png') }}" style="transform:scale(0.3);">
+                        </div>
+                        <div style="display:flex; align-items:center; justify-content:center; flex-direction:column; gap:2px;">
+                            <span class="montserrat animate__animated animate__fadeIn animation-delay-textoLogin6">Facturación electrónica</span>
+                            <span class="montserrat-text animate__animated animate__fadeIn animation-delay-textoLogin6" style="font-size:11px;">{{ ''|date('Y') }}</span>
+                        </div>
+                    </div>
+                    <div id="divContactoEmpresa" style="overflow:hidden; display:none; align-items:center; flex-direction:column; position:relative; width:100%;">
+                        <div style="display:flex; width:100%; flex:1; align-items:center; justify-content:center; color:white;">
+                            <div style="display:flex; width:100%; flex-direction:column; justify-content:center; align-items:center; gap:50px;">
+                                <div style="display:flex; width:100%;">
+                                    <div id="divNuestraEmpresa" style="transition:all 0.5s ease; display:flex; flex:1; align-items:center; justify-content:center; margin-right:0px;">
+                                        <div style="display:flex; flex-direction:column; align-items:center; gap:10px; width:115px;">
+                                            <div class="animate__animated animate__fadeIn animate__delay-1s" style="position:relative; display:flex; align-items:center; justify-content:center;">
+                                                <i class="fa-brands fa-signal-messenger" style="color:white; font-size:50px; position:absolute;"></i>
+                                                <img src="{{ asset('Imgs/logo.png') }}" style="transform:scale(0.3);">
+                                            </div>
+                                            <span class="montserrat textoAnimadoNuestraEmpresa">Nuestra empresa</span>
+                                        </div>
+                                    </div>
+                                    <div id="divInformacionEmpresa" style="transition:all 0.5s ease; display:flex; height:85px; width:0%; border-left:1px solid; flex-direction:column; position:relative; gap:5px; opacity:0; overflow:hidden; white-space:nowrap;">
+                                        <div id="divTelefono" class="animate__animated animate__fadeInLeft" style="display:none; gap:10px; align-items:center;">
+                                            <div style="display:flex; align-items:center; justify-content:center; border-radius:5px; background:#FFFFFF26; padding:7px;">
+                                                <i class="fa-solid fa-phone text-danger" style="font-size:11px"></i>
+                                            </div>
+                                            <span class="montserrat-text" style="font-size:11px">601 915 8777</span>
+                                        </div>
+                                        <div id="divCorreo" class="animate__animated animate__fadeInLeft" style="display:none; gap:10px; align-items:center;">
+                                            <div style="display:flex; align-items:center; justify-content:center; border-radius:5px; background:#FFFFFF26; padding:7px;">
+                                                <i class="fa-solid fa-envelope text-danger" style="font-size:11px"></i>
+                                            </div>
+                                            <span class="montserrat-text" style="font-size:11px">gerencia@compuconta.com</span>
+                                        </div>
+                                        <div id="divDireccion" class="animate__animated animate__fadeInLeft" style="display:none; gap:10px; align-items:center;">
+                                            <div style="display:flex; align-items:center; justify-content:center; border-radius:5px; background:#FFFFFF26; padding:7px;">
+                                                <i class="fa-solid fa-location text-danger" style="font-size:11px"></i>
+                                            </div>
+                                            <span class="montserrat-text" style="font-size:11px">Cl. 20 #28-61, Ed. El Doral Of. 201</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="https://www.compuconta.com/" target="_blank" class="btn btn-warning btnMasInformacion animate__animated animate__fadeInUp animate__delay-1s" style="transition:all 0.5s ease; width: 200px; display:flex; align-items:center; justify-content:center; border-radius:18px; height:40px; background:#ffc00252; color:white;">
+                                    Más información
+                                </a>
+                            </div>
+                        </div>
+                        <div class="animate__animated animate__fadeInUp animate__delay-2s" id="divSolicitarAsistencia" style="transition:all 0.5s ease; position:absolute; bottom:0px; display:flex; align-items:center; justify-content:center; width:100%; height:79px; background:#007bff54; border-radius:30px 30px 15px 15px; gap:10px; flex-direction:column;">
+                            <div style="display:flex; gap:10px; align-items:center; justify-content:center;">
+                                <a href="https://mesaayuda.compuconta.com/" target="_blank" id="enlaceSolicitarAsistencia" style="transition:all 0.5s ease; color:#414141; display:flex; align-items:center; justify-content:center; padding:12px; background:transparent; border-radius:5px; text-decoration:none;">
+                                    <i id="iconoSolicitarAsistencia" class="fa-solid fa-headset" style="color:white; font-size:25px;"></i>
+                                </a>
+                                <div id="divContenedorTextoSolicitarAsistencia" style="transition:all 0.5s ease; display:flex; width:0px; flex-direction:column; gap:2px; overflow:hidden; white-space:nowrap;">
+                                    <div id="divTextoSolicitarAsistencia" style="display:flex; transition:all 0.5s ease; opacity:0; flex-direction:column; gap:2px;">
+                                        <span class="montserrat" style="color:white;">¿Necesitas ayuda con la plataforma?</span>
+                                        <span class="montserrat-text" style="color:white;">Comunícate con nuestra área de soporte</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

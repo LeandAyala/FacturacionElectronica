@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Entity;
+namespace App\Entity\Central;
 
 use Doctrine\ORM\Mapping as ORM;
-use App\Repository\UsuariosRepository;
+use App\Repository\Central\UsuariosRepository;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
-#[ORM\Table(name: 'usuarios')]
+#[ORM\Table(name: 'usuarios', schema: "central")]
 #[ORM\Entity(repositoryClass: UsuariosRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_USERNAME', fields: ['username'])]
 class Usuarios implements UserInterface, PasswordAuthenticatedUserInterface
