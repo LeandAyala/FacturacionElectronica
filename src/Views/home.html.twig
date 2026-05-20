@@ -28,17 +28,204 @@
             font-style: normal;
         }
 
-    </style>
-    <div data-turbo="true" class="animate__animated animate__fadeIn" style="height:100vh; width:100%; background: #E5E5E5; display:flex; align-items:center; justify-content:center;" 
-    {{ 
-        stimulus_controller('login--login',
-        {
+        .animate__delay-0-5s {
+            animation-delay: 0.5s !important;
+        }
 
+        .btnColapsarMenu:hover {
+            opacity: 1 !important;
+        }
+
+        .form-control:focus {
+            border-color: transparent;
+            box-shadow: 0 0 0 0;
+        }
+
+        .labelRut:hover {
+            border: 1px solid #17A2B8 !important;
+            background: #18A2B840 !important;
+            border-style: dashed !important;
+        }
+
+        .labelRut:hover i {
+            color: #17A2B8 !important;
+        }
+
+        .labelRut:hover span {
+            color: #17A2B8 !important;
+        }
+
+        .btnTooltip {
+            gap: 10px;
+            width: 26px;
+            height: 0px;
+            display: flex;
+            cursor: pointer;
+            overflow: hidden;
+            padding: 13px 8px;
+            border-radius: 40px;
+            white-space: nowrap;
+            align-items: center;
+            transition: all 0.3s ease;
+            text-decoration: none !important;
+        }
+
+        .btnTooltip:hover {
+            width: 95px;
+            padding: 13px 15px;
+        }
+
+        @keyframes spin {
+            0% {transform: rotate(0deg)}
+            100% {transform: rotate(360deg)}
+        }
+
+        .logo {
+            animation: animarLogo 2s linear infinite;
+        }
+        
+        .loader {
+            top: 2px;
+            left: 10px;
+            width: 40px;
+            height: 40px;
+            display: block;
+            position:absolute;
+            border-radius: 50%;
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #007BFF;
+            animation: spin 2s linear infinite, cambiarColorLogo 20s linear infinite;
+        }
+
+        @keyframes animarLogo {
+            0% {transform:scale(0.2)}
+            50% {transform:scale(0.3)}
+            100% {transform:scale(0.2)}
+        }
+
+        @keyframes cambiarColorLogo {
+            0% {border-top: 6px solid #007BFF}
+            50% {border-top: 6px solid #28A745}
+            75% {border-top: 6px solid #DC3545}
+            100% {border-top: 6px solid #007BFF}
+        }
+
+        .btnCerrarModal:hover i {
+            color: #DC3545 !important;
+        }
+    </style>
+    <div data-turbo="true" style="height:100vh; width:100%; display:flex; position:relative; flex-direction:column;" 
+    {{ 
+        stimulus_controller('home--home',
+        {
+            'urlObtenerRut' : path('home_obtener_rut'),
+            'urlBuscarEmpresa' : path('home_buscar_empresa'),
+            'urlVincularEmpresa' : path('home_vincular_empresa'),
+            'urlEliminarVinculacion' : path('home_eliminar_vinculacion'),
+            'urlActualizarCompaniasXUsuarios' : path('frame_companias_x_usuarios'),
+            'urlActulizarListaCompaniasXUsuario' : path('home_frame_lista_companias_x_usuario')
         }
     )}}>
-        <a href="{{ path('logout') }}" class="btn btn-danger" style="display:flex; align-items:center; justify-content:center; border-radius:18px; height:40px; width:200px; gap:10px">
-            <i class="fa-solid fa-right-from-bracket" style="margin-top:4px;"></i>
-            Cerrar sesión
-        </a>
+        <div style="width:100%; height:100%; position:absolute; background-position:bottom; background-image:url({{ asset('Imgs/fondoSistema.png') }}); opacity:0.7;"></div>    
+
+        {# Sección del menú #}
+        {# ---------------- #}
+
+        <div class="animate__animated animate__fadeIn" id="menu" style="transition:all 0.5s ease; height:50px; width:100%; background:#ffffff; margin-left:256px; border-radius:0px 0px 5px 0px; filter: drop-shadow(16px 0px 6px #D1D1D1);">
+        </div>
+
+        {# Sección del sidebar #}
+        {# ------------------- #}
+
+        <div id="sidebar" class="animate__animated animate__fadeInLeft" style=
+        "
+            width:260px; 
+            display:flex; 
+            height:100vh; 
+            position:fixed; 
+            overflow:hidden; 
+            padding-top:20px; 
+            padding-bottom:15px; 
+            flex-direction:column;
+            transition:all 0.5s ease;
+            border-radius:0px 5px 5px 0px; 
+            justify-content:space-between;
+            filter:drop-shadow(2px 4px 6px gray); 
+            background:linear-gradient(45deg, #003267, #0f4a8b);
+        ">
+            <img src="{{ asset('Imgs/fondoSidebar.png') }}" style="top:0px; opacity:0.1; position:absolute; width:600px; height:600px; mask-image: linear-gradient(to bottom,rgba(0,0,0,1) 0%,rgba(0,0,0,0.8) -117%,rgba(0,0,0,0) 80%);">
+            <img src="{{ asset('Imgs/fondoSidebar.png') }}" style="transform:rotate(-180deg); left:-339px; bottom:0px; opacity:0.1; position:absolute; width:600px; height:600px; mask-image: linear-gradient(to bottom,rgba(0,0,0,1) 0%,rgba(0,0,0,0.8) -117%,rgba(0,0,0,0) 80%);">
+            <div class="animate__animated animate__fadeInDown animate__delay-1s" style="cursor:pointer; display:flex; align-items:center; gap:15px; padding-left:15px; white-space:nowrap; height:40px;">
+                <div class="animate__animated animate__fadeInDown animate__delay-1s" style="width:0px; height:0px; display:flex; align-items:center; justify-content:center; background:#ffffff; padding:17px; border-radius:5px;" data-opc="1" data-action="click->home--home#colapsarSidebar">
+                    <img src="{{ asset('Imgs/logo.png') }}" style="transform:scale(0.3);">
+                </div>
+                <div style="display:flex; justify-content:center; flex-direction:column;">
+                    <span class="montserrat" style="font-size:10px; color:white;">COMPUCONTA SOFTWARE</span>
+                    <span class="montserrat-text" style="font-size:10px; color:white;">Facturación electrónica</span>
+                </div>
+                <i class="fa-solid fa-circle-chevron-left btnColapsarMenu" style="transition:all 0.5s ease; color:white; font-size:15px; margin-left:10px; opacity:0.6; cursor:pointer;" data-opc="2" data-action="click->home--home#colapsarSidebar"></i>
+            </div>
+            <div style="padding-left:12px; padding-right:12px; width:100%;"><hr style="width:100%; border-color:#FFFFFF26;"></div>
+            <div class="animate__animated animate__fadeInLeft animate__delay-0-5s" style="width:100%; height:100%; display:flex; flex-direction:column; gap:15px; padding-top:10px;">
+                <div style="width:100%; display:flex; align-items:center; border-left:2px solid #ff9907; border-radius:2px; padding-left:15px; padding-right:12px;">
+                    <div style="display:flex; align-items:center; background:#FFFFFF26; padding:8px; border-radius:5px; gap:15px; width:100%; white-space:nowrap; overflow:hidden;">
+                        <i class="fa-solid fa-building-circle-check" style="font-size:17px; color:white;"></i>
+                        <span class="montserrat-text" style="color:white; font-size:10px;">Vincular empresas</span>
+                    </div>
+                </div>
+            </div>
+            <div class="animate__animated animate__fadeInUp animate__delay-0-5s" style="padding:15px 0px 10px 0px; display:flex; justify-content:center; width:100%; flex-direction:column;">
+                <div style="display:flex; align-items:center; gap:15px; padding-left:19px;">
+                    <div style="display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:white; padding:2px; min-width:30px;">
+                        <img src="data:image;base64,{{ usuario.foto }}" style="border-radius:50%; width:100%; height:100%;">
+                    </div>
+                    {% set nombre = usuario.responseGoogle.given_name|lower|split(' ')|map(item => item|title)|join(' ')|split(' ') %}
+                    {% set apellido = usuario.responseGoogle.family_name|lower|split(' ')|map(item => item|title)|join(' ')|split(' ') %}
+                    <div style="display:flex; justify-content:center; flex-direction:column;">
+                        <span class="montserrat" style="font-size:10px; color:white;">{{ nombre[0] }} {{ apellido[0] }}</span>
+                        <span class="montserrat-text" style="font-size:10px; color:white;">{{ usuario.responseGoogle.email }}</span>
+                    </div>
+                </div>
+                <div style="padding-left:12px; padding-right:12px; width:100%;"><hr style="width:100%; border-color:#FFFFFF26;"></div>
+                <div style="display:flex; align-items:center; padding-left:19px; gap:15px; white-space:nowrap;">
+                    <a href="{{ path('logout') }}" class="btn btn-danger" style="display:flex; align-items:center; justify-content:center; border-radius:50%; height:30px; width:30px;">
+                        <i class="fa-solid fa-right-from-bracket" style="font-size:12px;"></i>
+                    </a>
+                    <span class="montserrat-text" style="color:white; font-size:11px;">Cerrar sesión</span>
+                </div>
+            </div>
+        </div>
+
+        {# Sección vista principal #}
+        {# ----------------------- #}
+
+        <div id="divPrincipal" style="transition:all 0.5s ease; margin-left:256px; padding:50px 60px 10px 60px; display:flex; flex-direction:column;"></div>
+
+        {# Modal para visualizar pdf del rut #}
+        {# --------------------------------- #}
+    
+        <div id="pdfRUT" class="modal fade">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content" style="border-color:gray; padding:10px; border-radius:5px; position:relative;">
+                    <div class="modal-header animate__animated animate__fadeIn" style="display:flex; align-items:center; background:linear-gradient(45deg, #003267, #0f4a8b); padding:15px 10px 15px 15px; position:relative; overflow:hidden; border-radius:5px;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div style="display:flex; align-items:center; justify-content:center; background:#FFFFFF26; border-radius:5px; width:0px; height:0px; padding:15px;">
+                                <i class="fa-solid fa-file" style="color:white; font-size:15px;"></i>
+                            </div>
+                            <div style="display:flex; flex-direction:column;">
+                                <span class="montserrat" style="font-size:10px; color:white;">Visualización del RUT</span>
+                                <span class="montserrat-text" id="nombreEmpresaModal" style="font-size:10px; color:white;">RUT cargado para Clínica Bellatriz</span>
+                            </div>
+                        </div>
+                        <div class="btnCerrarModal" style="display:flex; align-items:center; justify-content:center; width:0px; height:0px; border-radius:50%; background:white; padding:9px; cursor:pointer;" onclick="$('#pdfRUT').modal('hide')">
+                            <i class="fa-solid fa-times-circle" style="transition:all 0.3s ease; border-radius:50%; font-size:14px; color:#17A;"></i>
+                        </div>
+                    </div>
+                    <div class="modal-body">
+                        <iframe style="width:100%; height:500px; border:1px solid #ced4da; border-radius:5px;" src="" id="archivoRUT"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 {% endblock %}

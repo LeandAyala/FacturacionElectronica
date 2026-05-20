@@ -21,6 +21,9 @@ final class Version20260429200337 extends AbstractMigration
     {
         $this->addSql('CREATE SCHEMA central');
         $this->addSql("ALTER TABLE usuarios SET SCHEMA central");
+        $this->addSql('CREATE SEQUENCE central.usuarios_id_seq INCREMENT BY 1 MINVALUE 1 START 1');
+        $this->addSql("ALTER TABLE central.usuarios ALTER COLUMN id SET DEFAULT nextval('central.usuarios_id_seq')");
+        $this->addSql("ALTER SEQUENCE central.usuarios_id_seq OWNED BY central.usuarios.id");
 
         /** Se crean registros en la tabla facturacion.countries */
         /** ---------------------------------------------------- */

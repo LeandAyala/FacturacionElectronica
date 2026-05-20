@@ -133,6 +133,11 @@
             from {width: 0}
             to {width: 14ch}
         }
+
+        .btnLogin:hover .iconoBtnLogin {
+            opacity: 1 !important;
+            right: 17px !important;
+        }
     </style>
     <div data-turbo="true" class="animate__animated animate__fadeIn" style="height:100vh; width:100%; display:flex; align-items:center; justify-content:center; background: url({{ asset('Imgs/fondoSistema.png') }});" 
     {{ 
@@ -184,38 +189,28 @@
                                     <div style="width:330px;">
                                         <div class="row animate__animated animate__fadeInUp animation-delay-textoLogin1">
                                             <div class="col-12">
-                                                <div style="display:flex; align-items:center; height:40px; border:1px solid #ced4da; padding:23px 15px; border-radius: 18px;">
-                                                    <i class="fa-regular fa-user-circle"></i>
-                                                    <div style="height:5px; width:1px; border-left:1px solid #ced4da; margin-left:12px; height:20px;"></div>
-                                                    <div style="position:relative; display:flex; width: 100%;">
-                                                        <label class="montserrat-text" for="user" style="position:absolute; color:gray; left:15px; top:7px; transition: all 0.3s ease; margin-bottom: 0px;" id="placeHolderUsuario">Usuario</label>
-                                                        <input class="montserrat" id="user" name="user" data-placeholder="placeHolderUsuario" type="text" style="display:flex; margin-left:12px; width:100%; border:none; outline:none; font-size:12px; padding-top: 13px;" data-action="focus->login--login#enfocarCampo blur->login--login#desenfocarCampo" autocomplete="off" required>
+                                                <a class="btnLogin" href="{{ path('connect_google') }}" style="position:relative; overflow:hidden; color:black; text-decoration:none; gap:10px; display:flex; align-items:center; justify-content:center; height:45px; border-radius:18px; border:1px solid gray;">
+                                                    <div style="position:relative; background:white; display:flex; align-items:center; justify-content:center; border-radius:50%; width:0px; height:0px; padding:12px;">
+                                                        <img src="{{ asset('Imgs/logoGoogle.png') }}" style="width:18px;">
                                                     </div>
-                                                </div>
+                                                    <span class="montserrat-text" style="transition:all 0.3s ease; font-size:12px; position:relative;">Continuar con Google</span>
+                                                    <div class="iconoBtnLogin" style="transition:all 0.3s ease; position:absolute; display:flex; align-items:center; justify-content:center; height:100%; right:30px; opacity:0;">
+                                                        <i class="fa-solid fa-arrow-right-long" style="font-size:14px; color:#9b9b9b;"></i>
+                                                    </div>
+                                                </a>
                                             </div>
                                         </div>
                                         <div class="row mt-4 animate__animated animate__fadeInUp animation-delay-textoLogin2">
                                             <div class="col-12">
-                                                <div style="display:flex; align-items:center; height:40px; border:1px solid #ced4da; padding:23px 15px; border-radius: 18px;">
-                                                    <i class="fa-solid fa-key"></i>
-                                                    <div style="height:5px; width:1px; border-left:1px solid #ced4da; margin-left:12px; height:20px;"></div>
-                                                    <div style="position:relative; display:flex; width:100%; align-items:center;">
-                                                        <label class="montserrat-text" for="password" style="position:absolute; color:gray; left:15px; top:7px; transition: all 0.3s ease; margin-bottom: 0px;" id="placeHolderContrasena">Contraseña</label>
-                                                        <input class="montserrat" id="password" name="password" data-placeholder="placeHolderContrasena" type="password" style="display:flex; margin-left:12px; width:100%; border:none; outline:none; font-size:12px; padding-top: 13px;" data-action="focus->login--login#enfocarCampo blur->login--login#desenfocarCampo" required>
-                                                        <i class="fa-solid fa-eye" id="iconoPassword" style="right:0px; cursor:pointer;" data-estado="0" data-action="click->login--login#showPassword"></i>
+                                                <a class="btnLogin" href="#" style="position:relative; overflow:hidden; color:black; text-decoration:none; gap:10px; display:flex; align-items:center; justify-content:center; height:45px; border-radius:18px; border:1px solid gray;">
+                                                    <div style="position:relative; background:white; display:flex; align-items:center; justify-content:center; border-radius:5px; width:0px; height:0px; padding:12px;">
+                                                        <img src="{{ asset('Imgs/logoMicrosoft.png') }}" style="width:18px;">
                                                     </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row mt-4" style="padding: 0px 20px;">
-                                            <div class="montserrat animate__animated animate__fadeInUp animation-delay-textoLogin3" style="display:flex; justify-content:end; width:100%; font-size:10px; cursor:pointer;">¿Olvidó la contraseña?</div>
-                                            <button class="btn btn-success animate__animated animate__fadeInUp animation-delay-textoLogin4 btnIngresar" id="btnIngresar" style="display:flex; align-items:center; justify-content:center; width:100%; border-radius:18px; height:40px; margin-top:15px; gap:10px">
-                                                <span>Ingresar</span>
-                                                <i class="fa-solid fa-arrow-right-long" style="margin-top:4px; transition:all 0.3s ease;"></i>
-                                            </button>
-                                            <div class="animate__animated animate__fadeInUp animation-delay-textoLogin5" style="display:flex; align-items:center; justify-content:center; width:100%; font-size:10px; margin-top: 15px; gap:5px">
-                                                <span class="montserrat-text" style="font-size:10px; color:gray;">¿No tiene una cuenta?</span>
-                                                <span class="montserrat" style="font-size:10px; cursor:pointer;">Regístrese</span>
+                                                    <span class="montserrat-text" style="transition:all 0.3s ease; font-size:12px; position:relative;">Continuar con Microsoft</span>
+                                                    <div class="iconoBtnLogin" style="transition:all 0.3s ease; position:absolute; display:flex; align-items:center; justify-content:center; height:100%; right:30px; opacity:0;">
+                                                        <i class="fa-solid fa-arrow-right-long" style="font-size:14px; color:#9b9b9b;"></i>
+                                                    </div>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
@@ -239,7 +234,6 @@
                         <div style="height:195px; background:white; width:14px; border-radius:23px;"></div>
                     </div>
                     <div style="position:absolute; background:linear-gradient(45deg, #032347, #000810); border-radius:15px; width:100%; height:100%;"></div>
-                    <!--<img src="{{ asset('Imgs/fondoEdificios.jpg') }}" style="position:absolute; width: 100%; height: 100%; width: 100%; object-fit: fill; border-radius: 15px; mask-image: linear-gradient(to right, black 50%, transparent 100%); opacity: 0.1;">-->
                     <video autoplay muted loop style="width:100%; height:100%; object-fit:cover; border-radius:15px; opacity:0.1; position:absolute; filter:blur(2px);">
                         <source src="{{ asset('Imgs/videoFondo.mp4') }}" type="video/mp4">
                     </video>
