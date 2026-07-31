@@ -24,8 +24,11 @@ class CompaniasXUsuario
     #[ORM\JoinColumn(nullable: false)]
     private ?Compania $compania = null;
 
-    #[ORM\Column(type: Types::TEXT)]
-    private ?string $rut = null;
+    #[ORM\ManyToOne(inversedBy: 'companiasXUsuarios')]
+    private ?SolicitudVinculacionEmpresa $solicitudVinculacion = null;
+
+    #[ORM\ManyToOne(inversedBy: 'companiasXUsuarios')]
+    private ?Anexo $anexo = null;
 
     public function getId(): ?int
     {
@@ -56,14 +59,26 @@ class CompaniasXUsuario
         return $this;
     }
 
-    public function getRut(): ?string
+    public function getSolicitudVinculacion(): ?SolicitudVinculacionEmpresa
     {
-        return $this->rut;
+        return $this->solicitudVinculacion;
     }
 
-    public function setRut(string $rut): static
+    public function setSolicitudVinculacion(?SolicitudVinculacionEmpresa $solicitudVinculacion)
     {
-        $this->rut = $rut;
+        $this->solicitudVinculacion = $solicitudVinculacion;
+
+        return $this;
+    }
+
+    public function getAnexo(): ?Anexo
+    {
+        return $this->anexo;
+    }
+
+    public function setAnexo(?Anexo $anexo): static
+    {
+        $this->anexo = $anexo;
 
         return $this;
     }

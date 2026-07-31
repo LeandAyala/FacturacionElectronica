@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Central\Anexo;
 use App\Entity\Central\Compania;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Central\CompaniasXUsuario;
@@ -19,7 +20,7 @@ class CompaniasXUsuariosController extends AbstractController
         $this->em = $em;
     }
 
-    #[Route('/home/buscarEmpresa', name: 'home_buscar_empresa')]
+    #[Route('/home/buscarEmpresa', name: 'buscar_empresa')]
     public function buscarEmpresa(Request $request)
     {
         /** 
@@ -42,7 +43,7 @@ class CompaniasXUsuariosController extends AbstractController
         return new JsonResponse($data);
     }
 
-    #[Route('/home/vincularEmpresa', name: 'home_vincular_empresa')]
+    #[Route('/home/vincularEmpresa', name: 'vincular_empresa')]
     public function vincularEmpresa(Request $request)
     {
         /** 
@@ -57,6 +58,7 @@ class CompaniasXUsuariosController extends AbstractController
         $message = '';
         $success = true;
         $bd = $this->em;
+        $anexo = new Anexo();
         $user = $this->getUser();
         $id = $request->request->get('id');
         $companiaXUsuario = new CompaniasXUsuario();
@@ -74,10 +76,21 @@ class CompaniasXUsuariosController extends AbstractController
             $companiaXUsuarioFound = $bd->getRepository(CompaniasXUsuario::class)->findOneBy(['compania' => $id, 'usuario' => $user->getId()]);
             if(empty($companiaXUsuarioFound))
             {
-                $companiaXUsuario->setRut($archivo);
-                $companiaXUsuario->setUsuario($user);
+                /** Se guarda el RUT en la tabla de anexos */
+                /** -------------------------------------- */
+
+                $anexo->setBase64($archivo);
+                $anexo->setExtension('pdf');
+                $anexo->setNombre('RUT empresa');
+
+                /** Se guarda la información de la compañíaxusuario */
+                /** ----------------------------------------------- */
+
                 $companiaXUsuario->setCompania($compania);
+                $companiaXUsuario->setUsuario($user);
+                $companiaXUsuario->setAnexo($anexo);
                 $bd->persist($companiaXUsuario);
+                $bd->persist($anexo);
                 $bd->flush();
             }
             else
@@ -94,7 +107,7 @@ class CompaniasXUsuariosController extends AbstractController
         return new JsonResponse(['success' => $success, 'message' => $message]);
     }
 
-    #[Route('/home/eliminarVinculacion', name: 'home_eliminar_vinculacion')]
+    #[Route('/home/eliminarVinculacion', name: 'eliminar_vinculacion')]
     public function eliminarVinculacion(Request $request)
     {
         /** 
@@ -115,8 +128,8 @@ class CompaniasXUsuariosController extends AbstractController
         return new JsonResponse(['success' => $success]);
     }
 
-    #[Route('/home/frameListaCompaniasXUsuario', name: 'home_frame_lista_companias_x_usuario')]
-    public function frameListaCompaniasXUsuario()
+    #[Route('/home/frameListaCompaniasXUsuario', name: 'frame_lista_companias_x_usuario')]
+    public function frameListaCompaniasXUsuario(Request $request)
     {
         /** 
          * En esta función se actualiza la lista de compañías vinculadas a un usuario específico
@@ -128,7 +141,7 @@ class CompaniasXUsuariosController extends AbstractController
         return $this->render('CompaniasXUsuario\frameListaCompaniasXUsuario.html.twig', ['usuario' => $usuario]);
     }
 
-    #[Route('/home/obtenerRUT', name: 'home_obtener_rut')]
+    #[Route('/home/obtenerRUT', name: 'obtener_rut')]
     public function obtenerRUT(Request $request)
     {
         /** 
@@ -151,7 +164,7 @@ class CompaniasXUsuariosController extends AbstractController
         
         if(!empty($companiaXUsuario))
         {
-            $rut = $companiaXUsuario->getRut();
+            $rut = $companiaXUsuario->getAnexo()->getBase64();
         }
         else
         {

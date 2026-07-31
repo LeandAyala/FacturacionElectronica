@@ -1,0 +1,248 @@
+<div class="animate__animated animate__fadeIn" style="display:flex; flex-direction:column; gap:30px; height:100%;">
+    <div class="animate__animated animate__fadeIn" id="divPopover" style="position:absolute; top:15px; left:18px; width:98%; height:97%; background:#FFFFFF90; border-radius:5px; display:none; justify-content:center; z-index:4;">
+        <div style="padding:10px; border:1px solid #ced4da; border-radius:5px 5px 10px 10px; width:590px; background: white; height:fit-content; filter:drop-shadow(0px 0px 6px gray);">
+            <div class="animate__animated animate__fadeIn" style="display:flex; align-items:center; background:linear-gradient(45deg, #003267, #0f4a8b); padding:15px 10px 15px 15px; position:relative; overflow:hidden; border-radius:5px; justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <div style="display:flex; align-items:center; justify-content:center; background:#FFFFFF20; border-radius:5px; width:0px; height:0px; padding:15px;">
+                        <i id="iconoTituloPopover" class="fa-solid fa-user-gear" style="color:white; font-size:13px;"></i>
+                    </div>
+                    <div style="display:flex; flex-direction:column;">
+                        <span class="montserrat" style="font-size:10px; color:white;" id="tituloPopover">Configuraciones de usuario</span>
+                        <span class="montserrat-text" style="font-size:10px; color:white;" id="detallePopover"></span>
+                    </div>
+                </div>
+                <div class="btnCerrarModal" style="display:flex; align-items:center; justify-content:center; width:0px; height:0px; border-radius:50%; background:white; padding:9px; cursor:pointer;" data-action="click->home--home#hidePopoverConfiguracionesUsuario">
+                    <i class="fa-solid fa-times-circle" style="transition:all 0.3s ease; border-radius:50%; font-size:14px; color:#17A;"></i>
+                </div>
+            </div>
+            <div style="margin:15px 15px 5px 15px;">
+                <div style="font-size:11px; padding:10px 10px 15px 10px; text-align:justify; position:relative;" id="cuerpoPopover">
+                    <div id="cargandoConfiguraciones" class="animate__animated animate__fadeIn" style="display:none; align-items:center; justify-content:center; position:absolute; width:100%; height:100%; background:#FFFFFF90; z-index:4; left:0; top:0; border-radius:5px;">
+                        <div style="position:relative; background:white; border-radius:50%; filter:drop-shadow(0px 0px 6px gray); height:0px; width:0px; display:flex; align-items:center; justify-content:center; padding:25px;">
+                            <div class="loader" style="top:5px; left:5px;"></div>
+                            <img src="{{ asset('Imgs/logo.png') }}" class="logo">
+                        </div>
+                    </div>
+                    <div style="position:relative;">
+                        <hr style="width: 100%;">
+                        <div class="alert-info text-info" style="display:flex; align-items:center; justify-content:center; padding:4px 10px; gap:5px; border-radius:15px; width:100px; position:absolute; top:-12px; left:2px; outline:2px solid white;">
+                            <i class="fa-solid fa-info-circle" style="font-size:10px;"></i>
+                            <i style="font-size:10px; font-weight:bold;">Estado y rol</i>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:30px; padding:0px 10px;">
+                        <div class="col-12" style="position:relative;">
+                            <div style=
+                            "
+                                top:2px;
+                                z-index:3;
+                                left:18px;
+                                width:0px; 
+                                height:0px; 
+                                padding:15px; 
+                                display:flex; 
+                                border-radius:50%;
+                                position:absolute; 
+                                align-items:center; 
+                                background:#E5E5E5; 
+                                justify-content:center; 
+                            ">
+                                <i class="fa-solid fa-user-check" style="font-size:12px;"></i>
+                            </div>
+                            <select id="estadoUsuario" class="selectpicker estados" data-size="5" data-width="100%">
+                                <optgroup label="Permisos">
+                                    <option data-icon="fa-solid fa-exclamation-circle text-warning" value="1">Pendiente</option>
+                                    <option data-icon="fa-solid fa-check-circle text-success" value="3">Activo</option>
+                                    <option data-icon="fa-solid fa-times-circle text-danger" value="2">Desactivado</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mt-2" style="padding:0px 10px;">
+                        <div class="col-12" style="position:relative;">
+                            <div style=
+                            "
+                                top:2px;
+                                z-index:3;
+                                left:18px;
+                                width:0px; 
+                                height:0px; 
+                                padding:15px; 
+                                display:flex; 
+                                border-radius:50%;
+                                position:absolute; 
+                                align-items:center; 
+                                background:#E5E5E5; 
+                                justify-content:center; 
+                            ">
+                                <i class="fa-solid fa-user-gear" style="font-size:12px;"></i>
+                            </div>
+                            <select id="rolUsuario" class="selectpicker estados" data-size="5" data-width="100%">
+                                <optgroup label="Roles">
+                                    <option data-icon="fa-solid fa-exclamation-circle text-warning" value="1">Usuario</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="position:relative; margin-top:50px;">
+                        <hr style="width: 100%;">
+                        <div class="alert-info text-info" style="display:flex; align-items:center; justify-content:center; padding:4px 10px; gap:5px; border-radius:15px; width:100px; position:absolute; top:-12px; left:2px; outline:2px solid white;">
+                            <i class="fa-solid fa-info-circle" style="font-size:10px;"></i>
+                            <i style="font-size:10px; font-weight:bold;">Permisos</i>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:30px; padding:0px 10px;">
+                        <div class="col-12" style="position:relative; display:flex; align-items:center; gap:10px;">
+                            <div style=
+                            "
+                                top:2px;
+                                z-index:3;
+                                left:18px;
+                                width:0px; 
+                                height:0px; 
+                                padding:15px; 
+                                display:flex; 
+                                border-radius:50%;
+                                position:absolute; 
+                                align-items:center; 
+                                background:#E5E5E5; 
+                                justify-content:center; 
+                            ">
+                                <i class="fa-solid fa-user-plus" style="font-size:12px;"></i>
+                            </div>
+                            <select id="permisosUsuario" class="selectpicker estados permisos" data-size="5" data-width="100%" multiple="true">
+                            </select>
+                            <button class="btn btn-primary" style="border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center;">
+                                <i class="fa-solid fa-plus" style="font-size:12px;"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; padding:0px 15px; gap:3px;" id="containerPermisos">
+                        <hr style="border-style:dashed; margin:20px 0px;">
+                        <div class="permiso" style="transition:all 0.3s ease; background:#F8F9FA; display:flex; align-items:center; justify-content:space-between; padding:10px 15px; border:1px solid #ced4da; border-radius:5px; cursor:grab;" draggable="true">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                <div class="montserrat" style="display:flex; align-items:center; justify-content:center; border-radius:50%; width:0px; height:0px; padding:11px; font-size:8px; background:#FFC107; box-shadow:0px 0px 3px orange; color:white;">
+                                    1
+                                </div>
+                                <span class="montserrat" style="font-size:10px;">Facturación electrónica</span>
+                            </div>
+                            <a href="#"><i class="fa-solid fa-trash text-secondary"></i></a>
+                        </div>
+                        <div class="permiso" style="transition:all 0.3s ease; background:#F8F9FA; display:flex; align-items:center; justify-content:space-between; padding:10px 15px; border:1px solid #ced4da; border-radius:5px; cursor:grab;" draggable="true">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                <div class="montserrat" style="display:flex; align-items:center; justify-content:center; border-radius:50%; width:0px; height:0px; padding:11px; font-size:8px; background:#FFC107; box-shadow:0px 0px 3px orange; color:white;">
+                                    2
+                                </div>
+                                <span class="montserrat" style="font-size:10px;">Notas crédito</span>
+                            </div>
+                            <a href="#"><i class="fa-solid fa-trash text-secondary"></i></a>
+                        </div>
+                        <div class="permiso" style="transition:all 0.3s ease; background:#F8F9FA; display:flex; align-items:center; justify-content:space-between; padding:10px 15px; border:1px solid #ced4da; border-radius:5px; cursor:grab;" draggable="true">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                <div class="montserrat" style="display:flex; align-items:center; justify-content:center; border-radius:50%; width:0px; height:0px; padding:11px; font-size:8px; background:#FFC107; box-shadow:0px 0px 3px orange; color:white;">
+                                    3
+                                </div>
+                                <span class="montserrat" style="font-size:10px;">Documentos soporte</span>
+                            </div>
+                            <a href="#"><i class="fa-solid fa-trash text-secondary"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <div style="display:flex; align-items:center; gap:3px;">
+                        <a class="bg-success btnTooltip" data-action="home--home#guardarConfiguracionesUsuario">
+                            <i class="fa-solid fa-save" style="color:white; font-size:11px;"></i>
+                            <span class="montserrat-text" style="font-size:10px; color:white;">Guardar</span>
+                        </a>
+                        <a class="bg-danger btnTooltip" data-action="home--home#hidePopoverConfiguracionesUsuario">
+                            <i class="fa-solid fa-times" style="color:white; font-size:11px; margin-left:1px"></i>
+                            <span class="montserrat-text" style="font-size:10px; color:white;">Cancelar</span>
+                        </a>
+                    </div>
+                    <label for="superUsuario" style="cursor:pointer; display:flex; align-items:center; gap:10px; padding:5px 8px 5px 13px; border-radius:5px; border:1px solid #ced4da; border-style:dashed; margin-bottom:0px;">
+                        <i class="fa-solid fa-user text-secondary" style="font-size:10px;"></i>
+                        <span class="montserrat" style="font-size:10px; color:#4d4d4d;">Super admin</span>
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input" id="superUsuario" data-action="home--home#actualizarEstadoPermisos">
+                            <label class="custom-control-label" for="superUsuario"></label>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="position:relative; overflow:hidden; display:flex; align-items:center; border-radius:5px; background:white; padding:12px; border:1px solid #E7E7E7; gap:15px; border-left:5px solid #FFC107; filter:drop-shadow(0px 0px 6px #E5E5E5);">
+        <img src="{{ asset('Imgs/fondoSidebar.png') }}" style=
+        "
+            top:-288px;
+            opacity:0.4;
+            width:455px;
+            left:-118px;
+            position:absolute;
+            transform:rotate(180deg);
+            mask-image:linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.8) -117%, rgba(0, 0, 0, 0) 90%);
+        ">
+        <div style="display:flex; align-items:center; justify-content:center; width:0px; height:0px; border-radius:5px; padding:17px; background:#005abb; position:relative;">
+            <i class="fa-solid fa-user" style="font-size:16px; color:white;"></i>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:center; position:relative;">
+            <span class="montserrat" style="font-size:12px;">Usuarios</span>
+            <span class="montserrat-text" style="font-size:11px;">Gestione las configuraciones de los usuarios asignando: estados, roles y permisos</span>
+        </div>
+    </div>
+    <div style="width:100%; display:flex; justify-content:center; flex-direction:column;">
+        {{ form_start(formFiltros, {'attr' : {'class' : 'mb-0', 'style' : 'width:100%', 'id' : 'formFiltros'}}) }}
+            <div style="width:100%; border:1px solid #ced4da; padding:10px; border-radius:5px 5px 0px 0px; position:relative;">
+                <div class="row">
+                    <div class="col-6 pr-0" style="position:relative;">
+                        <div style=
+                        "
+                            top:2px;
+                            z-index:3;
+                            left:18px;
+                            width:0px; 
+                            height:0px; 
+                            padding:15px; 
+                            display:flex; 
+                            border-radius:50%;
+                            position:absolute; 
+                            align-items:center; 
+                            background:#E5E5E5; 
+                            justify-content:center; 
+                        ">
+                            <i class="fa-solid fa-user-check" style="font-size:12px;"></i>
+                        </div>
+                        {{ form_widget(formFiltros.estado, {'attr' : {'class' : 'selectpicker estados', 'data-size' : '5', 'data-width' : '100%', 'data-action' : 'home--home#actualizarListaUsuarios'}}) }}
+                    </div>
+                    <div class="col-6" style="position:relative;">
+                        <div style=
+                        "
+                            top:2px;
+                            z-index:3;
+                            left:18px;
+                            width:0px; 
+                            height:0px; 
+                            padding:15px; 
+                            display:flex; 
+                            border-radius:50%;
+                            position:absolute; 
+                            align-items:center; 
+                            background:#E5E5E5; 
+                            justify-content:center; 
+                        ">
+                            <i class="fa-solid fa-user-gear" style="font-size:12px;"></i>
+                        </div>
+                        {{ form_widget(formFiltros.rol, {'attr' : {'class' : 'selectpicker estados', 'data-size' : '5', 'data-width' : '100%', 'data-action' : 'home--home#actualizarListaUsuarios'}}) }}
+                    </div>
+                </div>
+            </div>
+        {{ form_end(formFiltros) }}
+        <div id="frameListaUsuarios" style="display:flex; width:100%; background:white; position:relative; border:1px solid #ced4da; border-radius:0px 0px 5px 5px; border-top:none;">
+            {{ frameListaUsuarios|raw }}
+        </div>
+    </div>
+</div>

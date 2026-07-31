@@ -40,7 +40,7 @@ final class Version20260511165755 extends AbstractMigration
             (NEXTVAL('central.permisos_id_seq'), 'Nómina electrónica'),
             (NEXTVAL('central.permisos_id_seq'), 'Documentos soporte'),
             (NEXTVAL('central.permisos_id_seq'), 'RADIAN'),
-            (NEXTVAL('central.permisos_id_seq'), 'Asociar empresas')
+            (NEXTVAL('central.permisos_id_seq'), 'Vincular empresas')
         ");
 
         /** Se crean usuarios super administradores */

@@ -1,0 +1,144 @@
+<div id="cargandoConfiguraciones" class="animate__animated animate__fadeIn" style="display:none; align-items:center; justify-content:center; position:absolute; width:100%; height:100%; background:#FFFFFF90; z-index:4; left:0; top:0; border-radius:5px;">
+    <div style="position:relative; background:white; border-radius:50%; filter:drop-shadow(0px 0px 6px gray); height:0px; width:0px; display:flex; align-items:center; justify-content:center; padding:25px;">
+        <div class="loader" style="top:5px; left:5px;"></div>
+        <img src="{{ asset('Imgs/logo.png') }}" class="logo">
+    </div>
+</div>
+<div class="animate__animated animate__fadeIn">
+    <div style="position:relative;">
+        <hr style="width: 100%;">
+        <div class="alert-info text-info" style="display:flex; align-items:center; justify-content:center; padding:4px 10px; gap:5px; border-radius:15px; width:100px; position:absolute; top:-12px; left:2px; outline:2px solid white;">
+            <i class="fa-solid fa-info-circle" style="font-size:10px;"></i>
+            <i style="font-size:10px; font-weight:bold;">Estado y rol</i>
+        </div>
+    </div>
+    <div class="row" style="margin-top:30px; padding:0px 10px;">
+        <div class="col-12" style="position:relative;">
+            <div style=
+            "
+                top:2px;
+                z-index:3;
+                left:18px;
+                width:0px; 
+                height:0px; 
+                padding:15px; 
+                display:flex; 
+                border-radius:50%;
+                position:absolute; 
+                align-items:center; 
+                background:#E5E5E5; 
+                justify-content:center; 
+            ">
+                <i class="fa-solid fa-user-check" style="font-size:12px;"></i>
+            </div>
+            <select id="estadoUsuario" class="selectpicker estados" data-size="5" data-width="100%" data-action="home--home#actualizarEstadoPermisos">
+                <optgroup label="Estados">
+                    <option data-icon="fa-solid fa-exclamation-circle text-warning" value="1" {{ (usuario.estado == 1) ? 'selected' : '' }}>Pendiente</option>
+                    <option data-icon="fa-solid fa-check-circle text-success" value="3" {{ (usuario.estado == 3) ? 'selected' : '' }}>Activo</option>
+                    <option data-icon="fa-solid fa-times-circle text-danger" value="2" {{ (usuario.estado == 2) ? 'selected' : '' }}>Desactivado</option>
+                </optgroup>
+            </select>
+        </div>
+    </div>
+    <div class="row mt-2" style="padding:0px 10px;">
+        <div class="col-12" style="position:relative;">
+            <div style=
+            "
+                top:2px;
+                z-index:3;
+                left:18px;
+                width:0px; 
+                height:0px; 
+                padding:15px; 
+                display:flex; 
+                border-radius:50%;
+                position:absolute; 
+                align-items:center; 
+                background:#E5E5E5; 
+                justify-content:center; 
+            ">
+                <i class="fa-solid fa-user-gear" style="font-size:12px;"></i>
+            </div>
+            {% set rolSeleccionado = '' %}
+            <select id="rolUsuario" class="selectpicker estados" data-size="5" data-width="100%" data-action="home--home#actualizarEstadoPermisos">
+                <optgroup label="Roles">
+                    {% for index, rol in roles %}
+                        {% set rolSeleccionado = (usuario.rol is not null and (index == usuario.rol.id)) ? 'selected' : '' %}
+                        <option data-icon="fa-solid fa-plus-circle text-info" value="{{ index }}" {{ rolSeleccionado }}>{{ rol }}</option>
+                    {% endfor %}
+                </optgroup>
+            </select>
+        </div>
+    </div>
+    <div style="position:relative; margin-top:50px;">
+        <hr style="width: 100%;">
+        <div class="alert-info text-info" style="display:flex; align-items:center; justify-content:center; padding:4px 10px; gap:5px; border-radius:15px; width:100px; position:absolute; top:-12px; left:2px; outline:2px solid white;">
+            <i class="fa-solid fa-info-circle" style="font-size:10px;"></i>
+            <i style="font-size:10px; font-weight:bold;">Permisos</i>
+        </div>
+    </div>
+    <div class="row" style="margin-top:30px; padding:0px 10px;">
+        <div class="col-12" style="position:relative; display:flex; align-items:center; gap:10px;">
+            <div style=
+            "
+                top:2px;
+                z-index:3;
+                left:18px;
+                width:0px; 
+                height:0px; 
+                padding:15px; 
+                display:flex; 
+                border-radius:50%;
+                position:absolute; 
+                align-items:center; 
+                background:#E5E5E5; 
+                justify-content:center; 
+            ">
+                <i class="fa-solid fa-user-plus" style="font-size:12px;"></i>
+            </div>
+            <select id="permisosUsuario" class="selectpicker estados permisos" data-size="10" data-width="100%" multiple="true">
+                {% for key, permiso in permisos %}
+                    <optgroup label="{{ key }}">
+                        {% for item in permiso %}
+                            <option data-tipo="{{ item.tipo }}" data-icon="fa-solid fa-plus-circle text-info" value="{{ item.id }}">{{ item.nombre }}</option>
+                        {% endfor %}
+                    </optgroup>
+                {% endfor %}
+            </select>
+            <button class="btn btn-primary" style="border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center;" data-action="home--home#agregarPermiso">
+                <i class="fa-solid fa-plus" style="font-size:12px;"></i>
+            </button>
+        </div>
+    </div>
+    <div style="display:flex; flex-direction:column; padding:0px 15px; gap:3px;" id="containerPermisos">
+        <hr style="border-style:dashed; margin:20px 0px;">
+        {% set tipo = '' %}
+        {% if usuario.permisosXUsuarios|length %}
+            {% for index, permiso in usuario.permisosXUsuarios %}
+                {% set tipo = (permiso.permiso.tipo == 1) ? 'Conf' : 'Doc' %}
+                <div class="permiso" id="permiso{{ permiso.permiso.id }}" data-id="{{ permiso.permiso.id }}" style="transition:all 0.3s ease; background:#F8F9FA; display:flex; align-items:center; justify-content:space-between; padding:10px 15px; border:1px solid #ced4da; border-radius:5px; cursor:grab;" draggable="true">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                        <div class="montserrat" style="display:flex; align-items:center; justify-content:center; border-radius:50%; width:0px; height:0px; padding:11px; font-size:8px; background:#FFC107; box-shadow:0px 0px 3px orange; color:white;">
+                            {{ index + 1 }}
+                        </div>
+                        <span class="montserrat" style="font-size:10px;">
+                            <span class="montserrat-text" style="font-size:10px; margin-right:1px;">{{ tipo }}</span><span class="montserrat-text" style="font-size:10px; margin-right:1px;">/</span>{{ permiso.permiso.nombre }}
+                        </span>
+                    </div>
+                    <a class="btnEliminarPermiso" href="#" data-id="{{ permiso.permiso.id }}" data-action="home--home#eliminarPermiso"><i class="fa-solid fa-trash" style="transition:all 0.5s ease; color:gray"></i></a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div id="permisosVacios" class="animate__animated animate__fadeIn" style="padding:15px 35px; display:flex; align-items:center; justify-content:center; width:100%; position:relative; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:center; justify-content:center; width:0px; height:0px; border-radius: 50%; padding:25px; background:#80808020;">
+                    <i class="fa-solid fa-clipboard-list" style="color:gray; font-size:25px; opacity:0.8;"></i>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                    <span class="montserrat" style="font-size:11px;">Sin registros</span>
+                    <span class="montserrat-text" style="font-size:11px;">No se encontraron permisos configurados</span>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>

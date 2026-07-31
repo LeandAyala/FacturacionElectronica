@@ -113,17 +113,99 @@
         .btnCerrarModal:hover i {
             color: #DC3545 !important;
         }
+
+        .botonesSidebar:hover
+        {
+            border-left: 2px solid #FFC107 !important;
+        }
+
+        .botonesSidebar:hover > div {
+            background: #FFFFFF26 !important;
+        }
+
+        .estados button {
+            border-radius: 18px;
+            background: white;
+            padding: 7px 15px 7px 50px;
+            border: 1px solid #ced4da;
+        }
+
+        .bootstrap-select .dropdown-toggle:focus {
+            outline: none !important;
+        }
+
+        .btn-light.focus, .btn-light:focus {
+            box-shadow: 0 0 0 0;
+        }
+
+        .itemSolicitudVinculacion:hover > div > div {
+            background: #007BFF !important;
+        }
+
+        .itemSolicitudVinculacion:hover .infoItemSolicitudVinculacion span {
+            color: #007BFF;
+        }
+
+        .tooltip { 
+            top: -20px;
+            width: 100px;
+            left: -115px;
+            display: flex; 
+            padding: 4px 10px; 
+            position: absolute;
+            align-items: center; 
+            border-radius: 15px; 
+            pointer-events: none;
+            opacity: 0 !important;
+            background: #007BFFE3; 
+            transition: all 0.3s ease;
+            justify-content: space-between; 
+        }
+
+        .msg:hover .tooltip {
+            top: 0px;
+            opacity: 1 !important;
+        }
+
+        .dropdown-item.active, .dropdown-item:active {
+            color: #000000;
+            background-color: #E5E5E5;
+        }
+
+        .tooltipConfigurar:hover {
+            width: 105px !important;
+        }
+
+        .dropdown-header span {
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .btnEliminarPermiso:hover i {
+            color: #DC3545 !important;
+        }
+
+        .custom-control-input:checked~.custom-control-label::before {
+            border-color: #28A745;
+            background-color: #28A745;
+        }
     </style>
     <div data-turbo="true" style="height:100vh; width:100%; display:flex; position:relative; flex-direction:column;" 
     {{ 
         stimulus_controller('home--home',
         {
-            'urlObtenerRut' : path('home_obtener_rut'),
-            'urlBuscarEmpresa' : path('home_buscar_empresa'),
-            'urlVincularEmpresa' : path('home_vincular_empresa'),
-            'urlEliminarVinculacion' : path('home_eliminar_vinculacion'),
-            'urlActualizarCompaniasXUsuarios' : path('frame_companias_x_usuarios'),
-            'urlActulizarListaCompaniasXUsuario' : path('home_frame_lista_companias_x_usuario')
+            'urlObtenerRut' : path('obtener_rut'),
+            'urlValidarRuta' : path('validar_ruta'),
+            'urlBuscarEmpresa' : path('buscar_empresa'),
+            'urlVincularEmpresa' : path('vincular_empresa'),
+            'urlEliminarVinculacion' : path('eliminar_vinculacion'),
+            'urlActualizarListaUsuarios' : path('frame_lista_usuarios'),
+            'urlCargarConfiguracionesUsuario' : path('frame_configuraciones_usuario'),
+            'urlGuardarConfiguracionesUsuario' : path('guardar_configuraciones_usuario'),
+            'urlActulizarListaCompaniasXUsuario' : path('frame_lista_companias_x_usuario'),
+            'urlAprobarSolicitudVinculacionEmpresa' : path('aprobar_solicitud_vinculacion_empresas'),
+            'urlGuardarSolicitudVinculacionEmpresa' : path('guardar_solicitud_vinculacion_empresas'),
+            'urlActualizarListaSolicitudesVinculacionEmpresas' : path('frame_lista_solicitudes_vinculacion_empresas')
         }
     )}}>
         <div style="width:100%; height:100%; position:absolute; background-position:bottom; background-image:url({{ asset('Imgs/fondoSistema.png') }}); opacity:0.7;"></div>    
@@ -140,8 +222,8 @@
         <div id="sidebar" class="animate__animated animate__fadeInLeft" style=
         "
             width:260px; 
+            height:100%; 
             display:flex; 
-            height:100vh; 
             position:fixed; 
             overflow:hidden; 
             padding-top:20px; 
@@ -166,18 +248,43 @@
                 <i class="fa-solid fa-circle-chevron-left btnColapsarMenu" style="transition:all 0.5s ease; color:white; font-size:15px; margin-left:10px; opacity:0.6; cursor:pointer;" data-opc="2" data-action="click->home--home#colapsarSidebar"></i>
             </div>
             <div style="padding-left:12px; padding-right:12px; width:100%;"><hr style="width:100%; border-color:#FFFFFF26;"></div>
-            <div class="animate__animated animate__fadeInLeft animate__delay-0-5s" style="width:100%; height:100%; display:flex; flex-direction:column; gap:15px; padding-top:10px;">
-                <div style="width:100%; display:flex; align-items:center; border-left:2px solid #ff9907; border-radius:2px; padding-left:15px; padding-right:12px;">
-                    <div style="display:flex; align-items:center; background:#FFFFFF26; padding:8px; border-radius:5px; gap:15px; width:100%; white-space:nowrap; overflow:hidden;">
-                        <i class="fa-solid fa-building-circle-check" style="font-size:17px; color:white;"></i>
-                        <span class="montserrat-text" style="color:white; font-size:10px;">Vincular empresas</span>
-                    </div>
+            <div class="animate__animated animate__fadeInLeft animate__delay-0-5s" style="width:100%; height:100%; display:flex; flex-direction:column; padding-top:10px;">
+                <div style="width:100%; display:flex; flex-direction:column; gap:20px;">
+                    {% set index = 0 %}
+                    {% for key, permisos in usuario.obtenerPermisosOrdenados %}
+                        {% if index > 0 %}
+                            <div style="width:100%; padding:0px 15px;"><hr style="border-style:dashed; border-color:#FFFFFF30; margin:0px;"></div>
+                        {% endif %}
+                        <div style="width:100%; display:flex; flex-direction:column; gap:10px;">
+                            <div class="montserrat tipoPermisos" style="transition:all 0.3s ease; opacity:1; color:#FFC107; font-size:9px; padding-left:15px;">
+                                {{ key }}
+                            </div>
+                            <div style="width:100%; display:flex; flex-direction:column; gap:1px;">
+                                {% for index, permiso in permisos %}
+                                    <div class="botonesSidebar" style="transition:all 0.5s ease; cursor:pointer; width:100%; display:flex; align-items:center; border-left:2px solid {{ (permiso.permiso.nombre != 'Vincular empresas') ? 'transparent' : '#ff9907' }}; border-radius:2px; padding-left:15px; padding-right:12px;" data-ruta="{{ permiso.permiso.ruta }}" data-action="click->home--home#actualizarVistaPrincipal">
+                                        <div style="transition:all 0.5s ease; display:flex; align-items:center; background:{{ (permiso.permiso.nombre != 'Vincular empresas') ? 'transparent' : '#FFFFFF26' }}; padding:8px; border-radius:5px; gap:15px; width:100%; white-space:nowrap; overflow:hidden;">
+                                            <div style="width:23px;">
+                                                <i class="{{ permiso.permiso.icono}}" style="font-size:15px; color:white;"></i>
+                                            </div>
+                                            <span class="montserrat-text" style="color:white; font-size:10px;">{{ permiso.permiso.nombre }}</span>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% set index = index + 1 %}
+                    {% endfor %}
                 </div>
             </div>
+            {% set colorEstado = '' %}
+            {% if usuario.estado == 1 %}{% set colorEstado = '#FFC107' %}{% endif %}
+            {% if usuario.estado == 2 %}{% set colorEstado = '#DC3545' %}{% endif %}
+            {% if usuario.estado == 3 %}{% set colorEstado = '#28A745' %}{% endif %}
             <div class="animate__animated animate__fadeInUp animate__delay-0-5s" style="padding:15px 0px 10px 0px; display:flex; justify-content:center; width:100%; flex-direction:column;">
                 <div style="display:flex; align-items:center; gap:15px; padding-left:19px;">
-                    <div style="display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:white; padding:2px; min-width:30px;">
-                        <img src="data:image;base64,{{ usuario.foto }}" style="border-radius:50%; width:100%; height:100%;">
+                    <div style="display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:white; padding:2px; min-width:30px; position:relative;">
+                        <img src="data:image;base64,{{ usuario.anexo.base64|default('') }}" style="border-radius:50%; width:100%; height:100%;">
+                        <div style="position:absolute; width:6px; height:6px; border-radius:50%; background:{{ colorEstado }}; outline:2px solid #003267; bottom:0px; right:0px"></div>
                     </div>
                     {% set nombre = usuario.responseGoogle.given_name|lower|split(' ')|map(item => item|title)|join(' ')|split(' ') %}
                     {% set apellido = usuario.responseGoogle.family_name|lower|split(' ')|map(item => item|title)|join(' ')|split(' ') %}
@@ -199,7 +306,7 @@
         {# Sección vista principal #}
         {# ----------------------- #}
 
-        <div id="divPrincipal" style="transition:all 0.5s ease; margin-left:256px; padding:50px 60px 10px 60px; display:flex; flex-direction:column;"></div>
+        <div id="divPrincipal" style="transition:all 0.5s ease; margin-left:256px; padding:50px 60px 10px 60px; display:flex; flex-direction:column; height:100%; position:relative;"></div>
 
         {# Modal para visualizar pdf del rut #}
         {# --------------------------------- #}

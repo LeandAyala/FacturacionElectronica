@@ -3,7 +3,16 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    session:
+        handler_id: null
+        cookie_secure: auto
+        cookie_samesite: lax
+        gc_probability: null
+        cookie_lifetime: 99914400
+        name: 'PHPFACTURACIONSESSID'
+
+    mailer:
+        dsn: '%env(MAILER_DSN)%'
 
     #esi: true
     #fragments: true

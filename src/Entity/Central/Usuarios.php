@@ -48,19 +48,40 @@ class Usuarios implements UserInterface
     #[ORM\Column(nullable: true)]
     private ?bool $superAdministrador = null;
 
-    #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $foto = null;
-
     /**
      * @var Collection<int, CompaniasXUsuario>
      */
     #[ORM\OneToMany(targetEntity: CompaniasXUsuario::class, mappedBy: 'usuario')]
     private Collection $companiasXUsuarios;
 
+    /**
+     * @var Collection<int, SolicitudVinculacionEmpresa>
+     */
+    #[ORM\OneToMany(targetEntity: SolicitudVinculacionEmpresa::class, mappedBy: 'usuCrea')]
+    private Collection $solicitudVinculacionEmpresas;
+
+    /**
+     * @var Collection<int, SolicitudVinculacionEmpresa>
+     */
+    #[ORM\OneToMany(targetEntity: SolicitudVinculacionEmpresa::class, mappedBy: 'usuAprueba')]
+    private Collection $solicitudVinculacionEmpresasUA;
+
+    /**
+     * @var Collection<int, SolicitudVinculacionEmpresa>
+     */
+    #[ORM\OneToMany(targetEntity: SolicitudVinculacionEmpresa::class, mappedBy: 'usuRechaza')]
+    private Collection $solicitudVinculacionEmpresasUR;
+
+    #[ORM\ManyToOne(inversedBy: 'usuarios')]
+    private ?Anexo $anexo = null;
+
     public function __construct()
     {
         $this->permisosXUsuarios = new ArrayCollection();
         $this->companiasXUsuarios = new ArrayCollection();
+        $this->solicitudVinculacionEmpresas = new ArrayCollection();
+        $this->solicitudVinculacionEmpresasUA = new ArrayCollection();
+        $this->solicitudVinculacionEmpresasUR = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -203,18 +224,6 @@ class Usuarios implements UserInterface
         return $this;
     }
 
-    public function getFoto(): ?string
-    {
-        return $this->foto;
-    }
-
-    public function setFoto(?string $foto)
-    {
-        $this->foto = $foto;
-
-        return $this;
-    }
-
     /**
      * @return Collection<int, CompaniasXUsuario>
      */
@@ -261,5 +270,184 @@ class Usuarios implements UserInterface
             if($compania->getCompania()->getNit() === $nitEmpresa){$existeEmpresa = true;}
         }
         return [$idEmpresasAsociadas, $existeEmpresa];
+    }
+
+    /**
+     * @return Collection<int, SolicitudVinculacionEmpresa>
+     */
+    public function getSolicitudVinculacionEmpresas(): Collection
+    {
+        return $this->solicitudVinculacionEmpresas;
+    }
+
+    public function addSolicitudVinculacionEmpresa(SolicitudVinculacionEmpresa $solicitudVinculacionEmpresa)
+    {
+        if (!$this->solicitudVinculacionEmpresas->contains($solicitudVinculacionEmpresa)) {
+            $this->solicitudVinculacionEmpresas->add($solicitudVinculacionEmpresa);
+            $solicitudVinculacionEmpresa->setUsuCrea($this);
+        }
+
+        return $this;
+    }
+
+    public function removeSolicitudVinculacionEmpresa(SolicitudVinculacionEmpresa $solicitudVinculacionEmpresa)
+    {
+        if ($this->solicitudVinculacionEmpresas->removeElement($solicitudVinculacionEmpresa)) {
+            // set the owning side to null (unless already changed)
+            if ($solicitudVinculacionEmpresa->getUsuCrea() === $this) {
+                $solicitudVinculacionEmpresa->setUsuCrea(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, SolicitudVinculacionEmpresa>
+     */
+    public function getSolicitudVinculacionEmpresasUA(): Collection
+    {
+        return $this->solicitudVinculacionEmpresasUA;
+    }
+
+    public function addSolicitudVinculacionEmpresasUA(SolicitudVinculacionEmpresa $solicitudVinculacionEmpresasUA)
+    {
+        if (!$this->solicitudVinculacionEmpresasUA->contains($solicitudVinculacionEmpresasUA)) {
+            $this->solicitudVinculacionEmpresasUA->add($solicitudVinculacionEmpresasUA);
+            $solicitudVinculacionEmpresasUA->setUsuAprueba($this);
+        }
+
+        return $this;
+    }
+
+    public function removeSolicitudVinculacionEmpresasUA(SolicitudVinculacionEmpresa $solicitudVinculacionEmpresasUA)
+    {
+        if ($this->solicitudVinculacionEmpresasUA->removeElement($solicitudVinculacionEmpresasUA)) {
+            // set the owning side to null (unless already changed)
+            if ($solicitudVinculacionEmpresasUA->getUsuAprueba() === $this) {
+                $solicitudVinculacionEmpresasUA->setUsuAprueba(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, SolicitudVinculacionEmpresa>
+     */
+    public function getSolicitudVinculacionEmpresasUR(): Collection
+    {
+        return $this->solicitudVinculacionEmpresasUR;
+    }
+
+    public function addSolicitudVinculacionEmpresasUR(SolicitudVinculacionEmpresa $solicitudVinculacionEmpresasUR)
+    {
+        if (!$this->solicitudVinculacionEmpresasUR->contains($solicitudVinculacionEmpresasUR)) {
+            $this->solicitudVinculacionEmpresasUR->add($solicitudVinculacionEmpresasUR);
+            $solicitudVinculacionEmpresasUR->setUsuRechaza($this);
+        }
+
+        return $this;
+    }
+
+    public function removeSolicitudVinculacionEmpresasUR(SolicitudVinculacionEmpresa $solicitudVinculacionEmpresasUR)
+    {
+        if ($this->solicitudVinculacionEmpresasUR->removeElement($solicitudVinculacionEmpresasUR)) {
+            // set the owning side to null (unless already changed)
+            if ($solicitudVinculacionEmpresasUR->getUsuRechaza() === $this) {
+                $solicitudVinculacionEmpresasUR->setUsuRechaza(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function obtenerEmpresasSinAutorizar()
+    {
+        /** 
+         * En esta función obtienen las empresas vinculadas a un usuario que se encuentran sin autorización
+         * ----------------------- ------------------------------------------------------------------------
+         * @access public
+        */
+
+        $listEmpresasSinAutorizar = [];
+        foreach($this->getCompaniasXUsuarios() as $compania)
+        {
+            if(empty($compania->getSolicitudVinculacion()))
+            {
+                $compania = $compania->getCompania();
+                $listEmpresasSinAutorizar[] = 
+                [
+                    'id' => $compania->getId(),
+                    'nombre' => $compania->getNit().' - '.$compania->getNombre(),
+                    'direccion' => $compania->getDireccion().' - '.$compania->getTelefono()
+                ];
+            }
+        }
+        return $listEmpresasSinAutorizar;
+    }
+
+    public function nombreCompleto()
+    {
+        /** 
+         * En esta función se retorna el nombre del usuario registrado en Google
+         * ---------------------------------------------------------------------
+         * @access public
+        */
+
+        $nombreUsuario = '';
+        $responseGoogle = $this->getResponseGoogle();
+        if(!empty($responseGoogle) && array_key_exists('name', $responseGoogle))
+        {
+            $nombreUsuario = implode(' ', array_map(fn($item) => ucfirst(strtolower($item)), explode(' ', $responseGoogle['name'])));
+        }
+        return $nombreUsuario;
+    }
+
+    public function validarSolicitudesVinculacionSinAprobar()
+    {
+        /** 
+         * En esta función se valida si un usuario se encuentra asociado a
+         * solicitudes de vinculación de empresas pendientes de aprobación
+         * ---------------------------------------------------------------
+         * @access public
+        */
+
+        $existenSolicitudesSinAprobar = false;
+        foreach($this->getSolicitudVinculacionEmpresas() as $solicitud)
+        {
+            if($solicitud->getEstado() === 1){$existenSolicitudesSinAprobar = true; break;}
+        }
+        return $existenSolicitudesSinAprobar;
+    }
+
+    public function getAnexo(): ?Anexo
+    {
+        return $this->anexo;
+    }
+
+    public function setAnexo(?Anexo $anexo)
+    {
+        $this->anexo = $anexo;
+
+        return $this;
+    }
+
+    public function obtenerPermisosOrdenados()
+    {
+        /** 
+         * En esta función se obtienen los permisos asociados a un usuario
+         * y para ello se ordenan según su tipo.
+         * --------------------------------------------------------------- 
+         * @access public
+        */
+
+        $listPermisos = [];
+        foreach($this->getPermisosXUsuarios() as $permiso)
+        {
+            $tipo = ($permiso->getPermiso()->getTipo() === 1)?'Configuraciones':'Documentos';
+            $listPermisos[$tipo][] = $permiso;
+        }
+        return $listPermisos;
     }
 }

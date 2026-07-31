@@ -1,0 +1,133 @@
+<div class="animate__animated animate__fadeIn" style="display:flex; flex-direction:column; gap:30px; height:100%;">
+    <div class="animate__animated animate__fadeIn" id="divPopover" style="position:absolute; top:15px; left:18px; width:98%; height:97%; background:#FFFFFF90; border-radius:5px; display:none; justify-content:center; z-index:4;">
+        <div style="padding:10px; border:1px solid #ced4da; border-radius:5px 5px 10px 10px; width:590px; background: white; height:fit-content; margin-top: 100px; filter:drop-shadow(0px 0px 6px gray);">
+            <div class="animate__animated animate__fadeIn" style="display:flex; align-items:center; background:linear-gradient(45deg, #003267, #0f4a8b); padding:15px 10px 15px 15px; position:relative; overflow:hidden; border-radius:5px; justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <div style="display:flex; align-items:center; justify-content:center; background:#FFFFFF20; border-radius:5px; width:0px; height:0px; padding:15px;">
+                        <div style="display:flex; align-items:center; justify-content:center; width:0px; height:0px; padding:5px; background:white;">
+                            <i id="iconoTituloPopover" class="fa-solid fa-receipt" style="color:white; font-size:15px;"></i>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column;">
+                        <span class="montserrat" style="font-size:10px; color:white;" id="tituloPopover">Aprobar solicitud</span>
+                        <span class="montserrat-text" id="nombreEmpresaModal" style="font-size:10px; color:white;" id="detallePopover">Solicitud de vinculación de empresas N° 1</span>
+                    </div>
+                </div>
+                <div class="btnCerrarModal" style="display:flex; align-items:center; justify-content:center; width:0px; height:0px; border-radius:50%; background:white; padding:9px; cursor:pointer;" data-action="click->home--home#hidePopoverConfirmarAprobacionSolicitud">
+                    <i class="fa-solid fa-times-circle" style="transition:all 0.3s ease; border-radius:50%; font-size:14px; color:#17A;"></i>
+                </div>
+            </div>
+            <div style="margin:15px 15px 5px 15px;">
+                <div class="alert-info text-info" style="display:flex; align-items:center; justify-content:center; padding:4px 10px; gap:5px; border-radius:15px; width:100px;">
+                    <i class="fa-solid fa-info-circle" style="font-size:10px;"></i>
+                    <i style="font-size:10px; font-weight:bold;">Importante</i>
+                </div>
+                <div class="montserrat-text" style="font-size:11px; padding:15px 10px; text-align:justify;" id="cuerpoPopover">
+                </div>
+                <div class="montserrat-text" style="display:none; font-size:11px; padding:0px 10px 15px 10px; text-align:justify;" id="divJustificacionPopover">
+                    <hr style="border-style:dashed; margin-top:0px; margin-bottom:15px;">
+                    <textarea class="form-control" id="justificacionPopover" style="font-size:11px; border:1px solid #ced4da; min-height:100px; max-height:100px; padding:15px;" placeholder="Ingrese una justificación"></textarea>
+                </div>
+                <hr>
+                <div style="display:flex; align-items:center; gap:3px;">
+                    <a class="bg-success btnTooltip" data-action="home--home#aprobarSolicitudVinculacionEmpresa">
+                        <i class="fa-solid fa-check" style="color:white; font-size:10px;"></i>
+                        <span class="montserrat-text" style="font-size:10px; color:white;">Aceptar</span>
+                    </a>
+                    <a class="bg-danger btnTooltip" data-action="home--home#hidePopoverConfirmarAprobacionSolicitud">
+                        <i class="fa-solid fa-times" style="color:white; font-size:11px; margin-left:1px"></i>
+                        <span class="montserrat-text" style="font-size:10px; color:white;">Cancelar</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="position:relative; overflow:hidden; display:flex; align-items:center; border-radius:5px; background:white; padding:12px; border:1px solid #E7E7E7; gap:15px; border-left:5px solid #FFC107; filter:drop-shadow(0px 0px 6px #E5E5E5);">
+        <img src="{{ asset('Imgs/fondoSidebar.png') }}" style=
+        "
+            top:-288px;
+            opacity:0.4;
+            width:455px;
+            left:-118px;
+            position:absolute;
+            transform:rotate(180deg);
+            mask-image:linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.8) -117%, rgba(0, 0, 0, 0) 90%);
+        ">
+        <div style="display:flex; align-items:center; justify-content:center; width:0px; height:0px; border-radius:5px; padding:17px; background:#005abb; position:relative;">
+            <i class="fa-solid fa-building-circle-check" style="font-size:16px; color:white;"></i>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:center; position:relative;">
+            <span class="montserrat" style="font-size:12px;">Autorizar empresas</span>
+            <span class="montserrat-text" style="font-size:11px;">Autorice o rechace las solicitudes de vinculación de empresas generadas por los usuarios</span>
+        </div>
+    </div>
+    <div style="width:100%; display:flex; justify-content:center; flex-direction:column;">
+        {{ form_start(formFiltros, {'attr' : {'class' : 'mb-0', 'style' : 'width:100%', 'id' : 'formFiltros'}}) }}
+            <div style="width:100%; border:1px solid #ced4da; padding:10px; border-radius:5px 5px 0px 0px; position:relative;">
+                <div class="row">
+                    <div class="col-4 pr-0" style="position:relative;">
+                        <div style=
+                        "
+                            top:3px;
+                            left:18px;
+                            width:0px; 
+                            height:0px; 
+                            padding:15px; 
+                            display:flex; 
+                            border-radius:50%;
+                            position:absolute; 
+                            align-items:center; 
+                            background:#E5E5E5; 
+                            justify-content:center; 
+                        ">
+                            <i class="fa-solid fa-calendar-minus" style="font-size:12px;"></i>
+                        </div>
+                        {{ form_widget(formFiltros.desde, {'attr' : {'class' : 'form-control', 'style' : 'font-size:13px; border:1px solid #ced4da; border-radius:18px; height:36px; padding-right:17px; padding-left:50px', 'data-action' : 'blur->home--home#actualizarListaSolicitudesVinculacionEmpresas'}}) }}
+                    </div>
+                    <div class="col-4 pr-0" style="position:relative;">
+                        <div style=
+                        "
+                            top:3px;
+                            left:18px;
+                            width:0px; 
+                            height:0px; 
+                            padding:15px; 
+                            display:flex; 
+                            border-radius:50%;
+                            position:absolute; 
+                            align-items:center; 
+                            background:#E5E5E5; 
+                            justify-content:center; 
+                        ">
+                            <i class="fa-solid fa-calendar-plus" style="font-size:12px;"></i>
+                        </div>
+                        {{ form_widget(formFiltros.hasta, {'attr' : {'class' : 'form-control', 'style' : 'font-size:13px; border:1px solid #ced4da; border-radius:18px; height:36px; padding-right:17px; padding-left:50px', 'data-action' : 'blur->home--home#actualizarListaSolicitudesVinculacionEmpresas'}}) }}
+                    </div>
+                    <div class="col-4" style="position:relative;">
+                        <div style=
+                        "
+                            top:2px;
+                            z-index:3;
+                            left:18px;
+                            width:0px; 
+                            height:0px; 
+                            padding:15px; 
+                            display:flex; 
+                            border-radius:50%;
+                            position:absolute; 
+                            align-items:center; 
+                            background:#E5E5E5; 
+                            justify-content:center; 
+                        ">
+                            <i class="fa-solid fa-layer-group" style="font-size:12px;"></i>
+                        </div>
+                        {{ form_widget(formFiltros.estado, {'attr' : {'class' : 'selectpicker estados', 'data-size' : '5', 'data-width' : '100%', 'data-action' : 'home--home#actualizarListaSolicitudesVinculacionEmpresas'}}) }}
+                    </div>
+                </div>
+            </div>
+        {{ form_end(formFiltros) }}
+        <div id="frameListaSolicitudesVinculacionEmpresas" style="display:flex; width:100%; background:white; position:relative; border:1px solid #ced4da; border-radius:0px 0px 5px 5px; border-top:none;">
+            {{ frameListaSolicitudesVinculacionEmpresas|raw }}
+        </div>
+    </div>
+</div>

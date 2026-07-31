@@ -16,28 +16,40 @@ class PermisoRepository extends ServiceEntityRepository
         parent::__construct($registry, Permiso::class);
     }
 
-    //    /**
-    //     * @return Permiso[] Returns an array of Permiso objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('p.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function findPermisos()
+    {
+        /** 
+         * En esta función se obtienen todos los permisos registrados 
+         * en la tabla central.permisos ordenados alfabéticamente.
+         * ----------------------------------------------------------
+         * @access public
+        */
 
-    //    public function findOneBySomeField($value): ?Permiso
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        $listPermisos = [];
+        $listPermisosOrdenados = [];
+        $permisos = $this->createQueryBuilder('p')
+            ->orderBy('p.tipo', 'asc')
+            ->getQuery()->getResult()
+        ;
+        foreach($permisos as $permiso)
+        {
+            $tipo = ($permiso->getTipo() === 1)?'Configuraciones':'Documentos';
+            $listPermisos[$tipo][] = $permiso;
+        }
+
+        /** Se ordenan alfabeticamente los permisos de cada tipo */
+        /** ---------------------------------------------------- */
+
+        foreach($listPermisos as $key => $permisos)
+        {
+            foreach($permisos as $permiso)
+            {
+                $listPermisosOrdenados[$permiso->getNombre()] = $permiso;
+            }
+            ksort($listPermisosOrdenados);
+            $listPermisos[$key] = $listPermisosOrdenados;
+            $listPermisosOrdenados = [];
+        }
+        return $listPermisos;
+    }
 }

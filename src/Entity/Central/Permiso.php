@@ -28,7 +28,13 @@ class Permiso
     private Collection $permisosXUsuarios;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $frame = null;
+    private ?string $ruta = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $icono = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $tipo = null;
 
     public function __construct()
     {
@@ -82,14 +88,38 @@ class Permiso
         return $this;
     }
 
-    public function getFrame(): ?string
+    public function getRuta(): ?string
     {
-        return $this->frame;
+        return $this->ruta;
     }
 
-    public function setFrame(?string $frame): static
+    public function setRuta(?string $ruta)
     {
-        $this->frame = $frame;
+        $this->ruta = $ruta;
+
+        return $this;
+    }
+
+    public function getIcono(): ?string
+    {
+        return $this->icono;
+    }
+
+    public function setIcono(?string $icono): static
+    {
+        $this->icono = $icono;
+
+        return $this;
+    }
+
+    public function getTipo(): ?int
+    {
+        return $this->tipo;
+    }
+
+    public function setTipo(?int $tipo): static
+    {
+        $this->tipo = $tipo;
 
         return $this;
     }

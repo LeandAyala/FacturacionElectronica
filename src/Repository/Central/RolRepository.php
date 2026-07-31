@@ -16,28 +16,24 @@ class RolRepository extends ServiceEntityRepository
         parent::__construct($registry, Rol::class);
     }
 
-    //    /**
-    //     * @return Rol[] Returns an array of Rol objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('r')
-    //            ->andWhere('r.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('r.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function findRoles($opc = 1)
+    {
+        /** 
+         * En esta función se obtienen todos los roles registrados
+         * -------------------------------------------------------
+         * @access public
+        */
 
-    //    public function findOneBySomeField($value): ?Rol
-    //    {
-    //        return $this->createQueryBuilder('r')
-    //            ->andWhere('r.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        $listRoles = [];
+        $roles = $this->createQueryBuilder('r')->getQuery()->getResult();
+        foreach($roles as $rol)
+        {
+            $listRoles[$rol->getId()] = $rol->getNombre();
+        }
+        if($opc === 1)
+        {
+            $listRoles = array_merge(array_flip($listRoles), ['Todo' => 0]);
+        }
+        return $listRoles;
+    }
 }

@@ -28,8 +28,6 @@ security:
                 password_path: password
                 success_handler: app.login_success_handler
                 failure_handler: app.login_failure_handler
-            
-            entry_point: App\Security\AuthenticationEntryPoint
 
             logout:
                 path: logout

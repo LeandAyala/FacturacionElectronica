@@ -1,0 +1,46 @@
+{% if listUsuarios|length > 0 %}
+    <div class="animate__animated animate__fadeIn" style="display:flex; width:100%; padding:10px; position:relative; flex-direction:column; gap:3px;">
+        <div id="cargando" class="animate__animated animate__fadeIn" style="display:none; align-items:center; justify-content:center; position:absolute; width:100%; height:100%; background:#FFFFFF90; z-index:2; left:0; top:0; border-radius:5px;">
+            <div style="position:relative; background:white; border-radius:50%; filter:drop-shadow(0px 0px 6px gray); height:0px; width:0px; display:flex; align-items:center; justify-content:center; padding:25px;">
+                <div class="loader" style="top:5px; left:5px;"></div>
+                <img src="{{ asset('Imgs/logo.png') }}" class="logo">
+            </div>
+        </div>
+        {% set colorEstado = '' %}
+        {% for usuario in listUsuarios %}
+            {% if usuario.estado == 1%}{% set colorEstado = '#FFC107' %}{% endif %}
+            {% if usuario.estado == 2%}{% set colorEstado = '#DC3545' %}{% endif %}
+            {% if usuario.estado == 3%}{% set colorEstado = '#28A745' %}{% endif %}
+            <div class="bg-light" style="display:flex; align-items:center; padding:10px 15px; border-radius:5px; border:1px solid #ced4da; justify-content:space-between;">
+                <div class="itemSolicitudVinculacion" style="display:flex; align-items:center; gap:10px; cursor:pointer;" data-nombre="{{ usuario.nombreCompleto }}" data-id="{{ usuario.id }}" data-super="{{ (usuario.superAdministrador) ? 1 : 0 }}" data-action="click->home--home#showPopoverConfiguracionesUsuario">
+                    <div style="display:flex; align-items:center;">
+                        <div style="transition:all 0.5s ease; display:flex; align-items:center; justify-content:center; width:0px; height:0px; padding:12px; background:#17A2B8; border-radius:50%; position:relative;">
+                            <i class="fa-solid fa-user" style="font-size:10px; color:white;"></i>
+                            <div style="position:absolute; width:5px; height:5px; outline:2px solid #F8F9FA; border-radius:50%; background:{{ colorEstado }}; bottom:0px; right:0px;"></div>
+                        </div>
+                    </div>
+                    <div class="infoItemSolicitudVinculacion" style="display:flex; flex-direction:column;">
+                        <span class="montserrat" style="transition:all 0.5s ease; font-size:11px;">{{ usuario.nombreCompleto }}</span>
+                        <span class="montserrat-text" style="transition:all 0.5s ease; font-size:11px;"> {{ usuario.email }}</span>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:3px;">
+                    <a class="btnTooltip tooltipConfigurar" style="background:#17A" data-nombre="{{ usuario.nombreCompleto }}" data-id="{{ usuario.id }}" data-super="{{ (usuario.superAdministrador) ? 1 : 0 }}" data-action="home--home#showPopoverConfiguracionesUsuario">
+                        <i class="fa-solid fa-wrench" style="color:white; font-size:11px; margin-left:-1px; margin-top:1px;"></i>
+                        <span class="montserrat-text" style="font-size:10px; color:white;">Configurar</span>
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="animate__animated animate__fadeIn" style="padding:35px; display:flex; align-items:center; justify-content:center; width:100%; position:relative; flex-direction:column; gap:10px;">
+        <div style="display:flex; align-items:center; justify-content:center; width:0px; height:0px; border-radius: 50%; padding:25px; background:#80808020;">
+            <i class="fa-solid fa-clipboard-list" style="color:gray; font-size:25px; opacity:0.8;"></i>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <span class="montserrat" style="font-size:12px;">Sin registros</span>
+            <span class="montserrat-text" style="font-size:12px;">No se encontraron usuarios</span>
+        </div>
+    </div>
+{% endif %}

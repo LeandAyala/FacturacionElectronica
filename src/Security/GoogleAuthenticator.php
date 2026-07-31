@@ -2,7 +2,10 @@
 
 namespace App\Security;
 
+use App\Entity\Central\Anexo;
+use App\Entity\Central\Permiso;
 use App\Entity\Central\Usuarios;
+use App\Entity\Central\PermisosXUsuario;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -62,11 +65,33 @@ class GoogleAuthenticator extends OAuth2Authenticator
                     $user->setEmail($email);
                     $user->setUsername($email);
                     $user->setSuperAdministrador(false);
-                    $user->setFechaUltimoIngreso($fecha);
-                    $this->entityManager->persist($user);
+
+                    /** Se asigna el permiso para vinculacion de empresas */
+                    /** ------------------------------------------------- */
+
+                    $permiso = new PermisosXUsuario();
+                    $permisoVincularEmpresas = $this->entityManager->getRepository(Permiso::class)->findOneBy(['nombre' => 'Vincular empresas']);
+                    $permiso->setPermiso($permisoVincularEmpresas);
+                    $permiso->setUsuario($user);
+                    $this->entityManager->persist($permiso);
                 }
+                $user->setFechaUltimoIngreso($fecha);
                 $user->setResponseGoogle($googleUser->toArray());
-                $user->setFoto(base64_encode(file_get_contents($googleUser->toArray()['picture'])));
+
+                /** Se guarda la foto del usuario */
+                /** ----------------------------- */
+
+                $anexo = !empty($user->getAnexo())?$user->getAnexo():new Anexo();
+                $anexo->setBase64(base64_encode(file_get_contents($googleUser->toArray()['picture'])));
+                $anexo->setNombre('Foto usuario');
+                $anexo->setExtension('png');
+                $user->setAnexo($anexo);
+
+                /** Se persiste la información del usuario y el anexo */
+                /** ------------------------------------------------- */
+                
+                $this->entityManager->persist($anexo);
+                $this->entityManager->persist($user);
                 $this->entityManager->flush();
                 return $user;
             })
